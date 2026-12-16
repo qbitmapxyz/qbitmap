@@ -63,6 +63,7 @@ JSON, free, rate limited (a burst of 20 new scans, then one every two seconds pe
 |---|---|
 | `GET /api/v1/scan/{address}` | grade, score and factors, key state, priced holdings, every live authority, fixes in order |
 | `GET /api/v1/spender/{address}` | a verdict on a contract before you approve it |
+| `GET /api/v1/moveout/{address}` | a priced plan to move the value to a fresh address (gas simulated from the wallet) |
 | `GET /api/v1/board` | the protocol control board |
 | `GET /og/{address}.png` | the share image for one result |
 

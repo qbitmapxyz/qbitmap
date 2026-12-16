@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=82">
+<link rel="stylesheet" href="/css/site.css?v=83">
 </head>
 <body>
 <a class="skip" href="#addr">Skip to the scanner</a>
@@ -143,7 +143,7 @@
     <div class="faq-aside"><p class="sub">A wallet scan reads the chain at the moment you ask. The protocol board is rebuilt every 6 hours and contract checks are kept for 10 minutes; each says when it was read. Spenders, delegates and contracts link to the explorer, so you can check them yourself.</p><p class="faq-seal">We will never ask for a seed phrase or a private key. Your wallet connects only when you press Revoke, to sign the transactions it shows you, one per approval.</p></div>
     <details><summary>Do you need my wallet, a signature or a seed phrase?</summary><p>Not to scan. You paste a public address and we read public chain data. Your wallet connects only if you press Revoke, to sign the <code>approve(spender, 0)</code> it shows you. We never ask for a seed phrase or private key; anyone who does is not us.</p></details>
     <details><summary>Can a quantum computer steal my funds today?</summary><p>No. No quantum computer today can derive a private key from a public key. The key-state factor measures what would be at stake if one could, so you can plan calmly. The approvals in your result are a risk today.</p></details>
-    <details><summary>What can I do about quantum risk today?</summary><p>Keep long-term holdings on an address that has never sent a transaction: its public key has never been revealed. Revoke approvals you no longer use, because each spender’s admin key is another ECDSA key standing between a future attacker and your tokens. When Robinhood Chain ships quantum-safe accounts, move first what this page shows as most exposed.</p></details>
+    <details><summary>What can I do about quantum risk today?</summary><p>Keep long-term holdings on an address that has never sent a transaction: its public key has never been revealed. After a scan, open “If quantum breaks ECDSA” and press Plan the move: it lists every transfer in order and what each costs, simulated from your wallet. Revoke approvals you no longer use, because each spender’s admin key is another ECDSA key standing between a future attacker and your tokens. When Robinhood Chain ships quantum-safe accounts, move first what this page shows as most exposed.</p></details>
     <details><summary>Why is an approval “someone who can move my money”?</summary><p>An ERC-20 approval or Permit2 allowance lets the approved address call <code>transferFrom</code> on your tokens whenever it likes, up to the allowance. That is how swaps work, and it is also how most drains happen.</p></details>
     <details><summary>How do I revoke an approval?</summary><p>Press Revoke next to the finding: your wallet shows the exact <code>approve(spender, 0)</code> before you sign, and the page reads the chain again afterwards. You can also use your wallet’s approval settings or Blockscout. Each finding links to the spender on the explorer. Check the site address before you sign anything, because fake revoke tools are a common phishing trick.</p></details>
     <details><summary>Does grade A mean my wallet is safe?</summary><p>It means the four factors we measure are low. It says nothing about phishing, malware on your device or tokens on other chains. Read it as “nothing obvious to fix here”, not as a guarantee.</p></details>
@@ -162,6 +162,6 @@
   <p>Built on Robinhood Chain. Not affiliated with Robinhood. Scanning is read-only and needs no wallet. A signature is asked for only when you press Revoke. Never asks for a seed phrase or private key. Qbitmap has no token; anyone selling one is not us. Not financial advice. Stock tokens are not available to US persons.</p>
   <p class="foot-links"><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><a href="https://github.com/qbitmapxyz/qbitmap" rel="noopener">Source</a><span id="build-line"></span><span id="count-line"></span></p>
 </footer>
-<script type="module" src="/js/app.js?v=98"></script>
+<script type="module" src="/js/app.js?v=99"></script>
 </body>
 </html>

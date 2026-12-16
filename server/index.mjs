@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { scan, isAddress } from '../lib/scan.mjs';
 import { checkSpender } from '../lib/spender.mjs';
+import { estimateMoves, buildPlan } from '../lib/moveout.mjs';
 import { foreground, gateState } from '../lib/rpc.mjs';
 import { rpc } from '../lib/rpc.mjs';
 import { RPC } from '../lib/chain.mjs';
@@ -197,6 +198,28 @@ async function apiSpender(req, res, addr) {
   } catch (e) { logErr('spender', e); return json(res, 503, { error: 'Robinhood Chain RPC did not answer in time. Try again in a moment.' }); }
 }
 
+// Move-out plan: the scan this browser just saw (or a fresh one), plus one simulated transfer per holding for gas.
+// Same per-client bucket; 5 min cache. Read-only: nothing is sent, nothing is signed.
+const planCache = new Map();
+async function apiMoveOut(req, res, addr) {
+  if (!isAddress(addr)) return json(res, 400, { error: 'Not an EVM address. Paste 0x followed by 40 hex characters.' });
+  const key = addr.toLowerCase();
+  const hit = planCache.get(key);
+  if (hit && Date.now() - hit.at < 300_000) return json(res, 200, { ...hit.r, cached: true });
+  const ip = clientIp(req);
+  if (!allow(ip)) return json(res, 429, { error: 'Too many requests in a row. Wait a few seconds and try again.' }, { 'retry-after': '5' });
+  try {
+    const seen = cache.get(key) || lastGood.get(key);
+    const report = seen && Date.now() - seen.at < 600_000 ? seen.r : await foreground(() => scan(key));
+    if (report.kind === 'contract') return json(res, 400, { error: 'This is a contract. It has no key of its own to move away from.' });
+    const est = await foreground(() => estimateMoves(report));
+    const r = buildPlan(report, est);
+    // Only a complete plan is cached: a gas price or estimate that missed is retried on the next open.
+    if (r.gas.feeUsd != null && r.tokens.every((t) => t.gas != null || !t.notes.some((n) => /did not come back/.test(n)))) { planCache.set(key, { at: Date.now(), r }); if (planCache.size > 2000) planCache.delete(planCache.keys().next().value); }
+    return json(res, 200, r);
+  } catch (e) { logErr('moveout', e); return json(res, 503, { error: 'Robinhood Chain RPC did not answer in time. Try again in a moment.' }); }
+}
+
 const pct = (xs, p) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.ceil(p * s.length) - 1)]; };
 
 const PAGE_SEC = { 'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.robinhood.com; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'", 'x-frame-options': 'DENY', 'permissions-policy': 'camera=(), microphone=(), geolocation=()' };
@@ -262,6 +285,8 @@ async function route(req, res) {
   if ((url.pathname === '/api/v1/watch' || url.pathname === '/api/v1/notes') && req.method === 'POST') return apiWatch(req, res, url.pathname);
   const sm = url.pathname.match(/^\/api\/v1\/spender\/([^/]+)$/);
   if (sm && req.method === 'GET') return apiSpender(req, res, sm[1]);
+  const mo = url.pathname.match(/^\/api\/v1\/moveout\/([^/]+)$/);
+  if (mo && req.method === 'GET') return apiMoveOut(req, res, mo[1]);
   const dm = url.pathname.match(/^\/api\/v1\/deep\/([^/]+)$/);
   if (dm && req.method === 'GET') return isAddress(dm[1]) ? json(res, 200, DEEP_ON ? deepStatus(dm[1]) : { status: 'off' }) : json(res, 400, { error: 'Not an EVM address.' });
   const rm = url.pathname.match(/^\/r\/(0x[0-9a-fA-F]{40})\/?$/);

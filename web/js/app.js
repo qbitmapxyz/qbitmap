@@ -216,7 +216,7 @@ function render(r, prev, { revoked = false } = {}) {
     </div>
     ${r.grade != null ? `<p class="figures" data-lead="${h.movableUsd > 0 ? 't' : 'q'}"><span class="fig fig-t"><b class="num ${h.movableUsd > 0 ? 'hot' : ''}">${usd(h.movableUsd)}</b> can be moved by someone else today${r.totalUsd > 0 ? `, ${h.movablePct}% of ${usd(r.totalUsd)}` : ''}.</span><span class="fig fig-q"><b class="num hot">${usd(h.exposedUsd ?? r.totalUsd * (h.exposedPct ?? 0) / 100)}</b> ${h.exposedPct >= 99.5 ? 'all of it' : `${h.exposedPct ?? 0}% of it`} sits behind a public key a quantum computer would target.</span>${r.estimated ? ' <span class="note">Some prices are estimates from thin pools.</span>' : ''}</p>` : ''}
     ${exposed && r.totalUsd > 0 ? `<div class="lens" role="group" aria-label="Which threat the drawing shows"><button type="button" aria-pressed="true" data-lens="today">Today</button><button type="button" aria-pressed="false" data-lens="break">If quantum breaks ECDSA</button></div>` : ''}
-    ${r.key?.exposed && r.totalUsd > 0 ? `<div class="fix v-break"><p class="fix-t"><span class="fix-h">What you can do about this part:</span> nothing urgent today. No computer can break a key yet.</p><p class="why">When you next move funds, send most of the value to a fresh address that has never signed a transaction: its public key stays hidden until it signs. Keep spending from a separate wallet. Watch this wallet to hear when anything changes.</p></div>` : ''}${first ? `<div class="fix v-today" ${first.urgency === 'now' ? 'data-now' : ''}><p class="fix-t"><span class="fix-h">Fix first:</span> ${esc(first.text)}</p><p class="why">${esc(first.why)}</p>${fixAction(first)}</div>` : r.grade != null ? `<div class="fix v-today"><p class="fix-t">${r.grade === 'A' ? 'Nothing to fix right now.' : 'Nothing others can move today.'}</p>${r.authorities?.length ? `<p class="why">${r.authorities.length} approval${r.authorities.length > 1 ? 's are' : ' is'} still open on tokens worth nothing in this wallet today. Revoke ${r.authorities.length > 1 ? 'them' : 'it'} when convenient: anything that arrives later could be taken.</p>` : ''}${r.grade !== 'A' ? '<p class="why">The rest of this grade is your own key: a public key and the value behind it, plus any code acting for you. Revoking cannot change that; moving funds to a fresh address that has never signed can.</p>' : ''}</div>` : ''}
+    ${r.key?.exposed && r.totalUsd > 0 ? `<div class="fix v-break"><p class="fix-t"><span class="fix-h">What you can do about this part:</span> nothing urgent today. No computer can break a key yet.</p><p class="why">The fix is to move the value to a fresh address that has never signed: its public key stays hidden until it does. See every step, priced for this wallet.</p><p><button type="button" class="go" data-moveout="${esc(r.address)}" aria-controls="moveout" aria-expanded="false">Plan the move</button></p><div class="moveout" id="moveout" hidden aria-live="polite"></div></div>` : ''}${first ? `<div class="fix v-today" ${first.urgency === 'now' ? 'data-now' : ''}><p class="fix-t"><span class="fix-h">Fix first:</span> ${esc(first.text)}</p><p class="why">${esc(first.why)}</p>${fixAction(first)}</div>` : r.grade != null ? `<div class="fix v-today"><p class="fix-t">${r.grade === 'A' ? 'Nothing to fix right now.' : 'Nothing others can move today.'}</p>${r.authorities?.length ? `<p class="why">${r.authorities.length} approval${r.authorities.length > 1 ? 's are' : ' is'} still open on tokens worth nothing in this wallet today. Revoke ${r.authorities.length > 1 ? 'them' : 'it'} when convenient: anything that arrives later could be taken.</p>` : ''}${r.grade !== 'A' ? '<p class="why">The rest of this grade is your own key: a public key and the value behind it, plus any code acting for you. Revoking cannot change that; moving funds to a fresh address that has never signed can.</p>' : ''}</div>` : ''}
     ${fixes.length === 2 ? `<p class="then-one">Next: ${esc(fixes[1].text)}</p>` : fixes.length > 2 ? `<p class="then-h">Then</p><ol class="then">${fixes.slice(1).map((x) => `<li>${esc(x.text)}</li>`).join('')}</ol>` : ''}
     </div><div class="r-side">
     ${r.grade != null ? `<h3 class="sec sec-first">Who can move this money</h3>${SW_KEY}<details class="words"><summary>What these words mean</summary><dl><dt>Approval, spender</dt><dd>When you use an app, you sign an “approve” that lets its contract (the spender) move a token for you. It stays on until you revoke it.</dd><dt>Unlimited</dt><dd>The spender may move all of that token you hold now or later.</dd><dt>Unverified, upgradeable</dt><dd>Unverified: nobody can read its code. Upgradeable: someone can swap its code later.</dd><dt>Permit2</dt><dd>A shared contract many apps use to hold approvals for you.</dd><dt>EIP-7702 delegate</dt><dd>Code you chose to run as your account (a “smart account”). It acts when you sign.</dd><dt>ECDSA, public key</dt><dd>The signature system your wallet uses. Your first transaction reveals your public key; a large future quantum computer could work back from it to your private key.</dd><dt>Provisional grade</dt><dd>We have not yet read every approval this wallet ever signed, only those listed under “What we checked”.</dd></dl></details><ul class="auth">${rows.join('')}</ul><p class="auth-total"><span>Movable by others today, counted once</span><b class="${h.movableUsd > 0 ? 'hot' : ''}">${usd(h.movableUsd)}</b></p>` : `<p class="why">${esc(r.findings?.[0]?.detail || '')}</p>${r.kind === 'contract' ? `<p><button type="button" class="go" data-check-spender="${esc(r.address)}">Check it as a contract to approve</button></p>` : ''}`}
@@ -332,11 +332,71 @@ $$('[data-focus-scan]').forEach((b) => b.addEventListener('click', () => { input
 
 // result interactions (delegated: the result is re-rendered)
 status.addEventListener('click', (e) => { if (e.target.closest('[data-see]')) { out.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); out.focus({ preventScroll: true }); } });
+// Move-out plan: priced with transfers simulated from this wallet. Read-only; the owner sends every transfer.
+let lastPlan = null;
+const ethAmt = (n) => (n == null ? '—' : n === 0 ? '0' : n < 0.000001 ? 'under 0.000001' : Number(n).toLocaleString('en-US', { maximumFractionDigits: n < 0.01 ? 6 : 4 }));
+const qty = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: n < 1 ? 6 : 4 });
+function planHTML(p) {
+  const g = p.gas || {};
+  const big = p.tokens.filter((t) => !(t.usd != null && t.feeUsd != null && t.feeUsd > t.usd));
+  const dust = p.tokens.length - big.length;
+  const row = (t) => `<li><span class="sym">${esc(t.symbol)}</span><span class="qty">${esc(qty(t.amount))}</span><span class="val">${t.usd == null ? '—' : `<b class="fgr">${usd(t.usd)}</b>`} <span class="note">gas ${t.feeUsd == null ? 'about typical' : usd(t.feeUsd)}</span></span>${t.notes.length ? `<span class="mo-n">${esc(t.notes.join(' '))}</span>` : ''}</li>`;
+  const shown = big.slice(0, 8);
+  const rest = big.slice(8);
+  const s = Object.fromEntries(p.steps.map((x) => [x.id, x]));
+  return `<p class="mo-sum">Moving everything: <b>${g.transfers}</b> transfer${g.transfers === 1 ? '' : 's'}${g.feeUsd == null ? '. Gas could not be priced right now (the chain did not answer in time); open the plan again in a minute.' : `, ${g.feeUsd < 0.01 ? 'less than <b>$0.01</b>' : `about <b>${usd(g.feeUsd)}</b>`} in gas${g.priceGwei != null ? ` at ${g.priceGwei.toFixed(3)} gwei` : ''}, simulated from this wallet just now.`}</p>
+  <ol class="mo-steps">
+    <li><b>${esc(s.fresh.title)}.</b> ${esc(s.fresh.text)}</li>
+    <li><b>${esc(s.test.title)}.</b> ${esc(s.test.text)}</li>
+    ${big.length ? `<li><b>${esc(s.tokens.title)}.</b> ${esc(s.tokens.text)}<ul class="hold mo-list">${shown.map(row).join('')}</ul>${rest.length ? `<details class="words"><summary>${rest.length} smaller token${rest.length > 1 ? 's' : ''}, ${usd(rest.reduce((a, t) => a + (t.usd || 0), 0))} in all</summary><ul class="hold mo-list">${rest.map(row).join('')}</ul></details>` : ''}${dust ? `<p class="note">${dust} more cost${dust > 1 ? '' : 's'} more in gas than ${dust > 1 ? 'they are' : 'it is'} worth; left out.</p>` : ''}</li>` : ''}
+    ${p.eth ? `<li><b>${esc(s.eth.title)}.</b> Keep about ${esc(ethAmt(p.eth.keepEth))} ETH here for the gas above (twice the estimate, in case gas rises), then send ${p.eth.sendEth ? `about ${esc(ethAmt(p.eth.sendEth))} ETH` : 'nothing: the ETH here is about what the transfers cost'}.</li>` : ''}
+    <li><b>${esc(s.check.title)}.</b> ${esc(s.check.text)} <button type="button" class="link" data-mo-check>Scan the new address</button></li>
+  </ol>
+  ${p.warnings.length ? `<ul class="mo-warn">${p.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+  <p class="meta">${esc(p.note)} Gas: ${esc(p.sources.gas)}.</p>
+  <p><button type="button" class="act" data-mo-copy>Copy the plan</button></p>`;
+}
+function planText(p) {
+  if (!p) return '';
+  const L = [`Move-out plan for ${p.address} (Qbitmap, ${new Date(p.checkedAt).toUTCString()})`, `About ${p.gas.feeUsd == null ? '—' : usd(p.gas.feeUsd)} in gas for ${p.gas.transfers} transfers.`, ''];
+  p.steps.forEach((s, i) => {
+    L.push(`${i + 1}. ${s.title}. ${s.text}`);
+    if (s.id === 'tokens') p.tokens.forEach((t) => L.push(`   - ${t.symbol} ${qty(t.amount)}${t.usd != null ? ` (${usd(t.usd)})` : ''}`));
+    if (s.id === 'eth' && p.eth) L.push(`   Keep about ${ethAmt(p.eth.keepEth)} ETH for gas, send ${ethAmt(p.eth.sendEth)} ETH.`);
+  });
+  if (p.warnings.length) L.push('', ...p.warnings.map((w) => `! ${w}`));
+  L.push('', p.note, `${location.origin}/r/${p.address.toLowerCase()}`);
+  return L.join('\n');
+}
+async function openMoveOut(btn) {
+  const box = $('#moveout', out);
+  if (!box) return;
+  if (btn.getAttribute('aria-expanded') === 'true') { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Plan the move'; return; }
+  btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide the plan'; box.hidden = false;
+  if (lastPlan && lastPlan.gas.feeUsd != null && lastPlan.address.toLowerCase() === btn.dataset.moveout.toLowerCase()) { box.innerHTML = planHTML(lastPlan); return; }
+  box.setAttribute('aria-busy', 'true');
+  box.innerHTML = '<p class="mo-sum">Simulating one transfer per token from this wallet…</p>';
+  track('moveout_open');
+  try {
+    const res = await fetch(`/api/v1/moveout/${encodeURIComponent(btn.dataset.moveout)}`, { headers: { accept: 'application/json' } });
+    const p = await res.json().catch(() => null);
+    if (!res.ok || !p || !p.steps) throw new Error(p?.error || 'The plan did not load.');
+    lastPlan = p; box.innerHTML = planHTML(p);
+  } catch (err) {
+    box.innerHTML = `<p class="mo-sum">${esc(err.message === 'Failed to fetch' ? 'Could not reach Qbitmap. Check your connection and try again.' : err.message)}</p>`;
+    btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Plan the move';
+  } finally { box.removeAttribute('aria-busy'); }
+}
+
 out.addEventListener('click', async (e) => {
   const lensB = e.target.closest('[data-lens]');
   if (lensB) { $$('[data-lens]', out).forEach((x) => x.setAttribute('aria-pressed', String(x === lensB))); field.setBreak(lensB.dataset.lens === 'break'); out.dataset.view = lensB.dataset.lens; const v = $('#verdict'); if (v && current) v.textContent = lensB.dataset.lens === 'break' ? `Whoever breaks ECDSA could move all ${usd(current.totalUsd)} of this wallet.` : verdict(current); if (lensB.dataset.lens === 'break') track('lens_break'); return; }
   const copy = e.target.closest('[data-copy]');
   if (copy) { await navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {}); copy.dataset.done = '1'; copy.setAttribute('aria-label', 'Copied'); setTimeout(() => { delete copy.dataset.done; copy.setAttribute('aria-label', 'Copy address'); }, 1400); return; }
+  const mo = e.target.closest('[data-moveout]');
+  if (mo) return openMoveOut(mo);
+  if (e.target.closest('[data-mo-copy]')) { const b = e.target.closest('[data-mo-copy]'); await navigator.clipboard?.writeText(planText(lastPlan)).catch(() => {}); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy the plan'; }, 1400); track('moveout_copy'); return; }
+  if (e.target.closest('[data-mo-check]')) { input.value = ''; input.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
   if (e.target.closest('[data-rescan]')) return run(current.address, { quiet: false });
   if (e.target.closest('[data-card]')) { track('share_click'); return; }
   const share = e.target.closest('[data-share]');

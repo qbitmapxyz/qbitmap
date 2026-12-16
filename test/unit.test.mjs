@@ -189,3 +189,45 @@ test('an unlisted token cannot put a link, handle or lure in its symbol', async 
   for (const ok of ['USDG', 'WETH', 'TSLA', '$PEPE']) assert.equal(safeSymbol(ok), ok);
   for (const bad of ['claim-at-x.com', 'www.free', 'visit t.me/x', 'AIRDROP', 'Reward', 'BTC/ETH', 'a@b', 'x'.repeat(30), '']) assert.equal(safeSymbol(bad), null);
 });
+
+test('move-out plan: largest first, ETH last with a gas reserve, dust left out, honest notes', async () => {
+  const { buildPlan } = await import('../lib/moveout.mjs');
+  const report = {
+    address: '0x284828d331f387e1a6ed6e6d01f8c4b0c4e20d74', checkedAt: '2026-12-16T00:00:00Z', totalUsd: 120,
+    key: { exposed: true, delegate: { name: 'SemiModularAccount7702' } }, headline: { exposedUsd: 120 },
+    sources: { ethUsd: 3000 }, authorities: [{}],
+    holdings: [
+      { symbol: 'ETH', address: null, amount: 0.01, usd: 30 },
+      { symbol: 'USDG', address: '0xa', amount: 80, usd: 80 },
+      { symbol: 'NVDA', address: '0xb', amount: 0.05, usd: 10, stock: true },
+      { symbol: 'DUST', address: '0xc', amount: 1, usd: 0.0000001 },
+      { symbol: 'ODD', address: '0xd', amount: 5, usd: null },
+    ],
+  };
+  const est = { gasPrice: 20_000_000n, items: [
+    { symbol: 'ETH', address: null, gas: 21_000n }, { symbol: 'USDG', address: '0xa', gas: 66_000n },
+    { symbol: 'NVDA', address: '0xb', gas: null, error: 'refused', refused: true }, { symbol: 'DUST', address: '0xc', gas: 66_000n },
+  ] };
+  const p = buildPlan(report, est);
+  assert.deepEqual(p.tokens.map((t) => t.symbol), ['USDG', 'NVDA', 'DUST', 'ODD']);
+  assert.equal(p.needed, true);
+  assert.equal(p.gas.transfers, 4); // USDG, NVDA, ODD (unknown value is kept) + ETH; DUST costs more than it is worth
+  assert.ok(p.tokens.find((t) => t.symbol === 'NVDA').notes.some((n) => /refused/.test(n)));
+  assert.ok(p.tokens.find((t) => t.symbol === 'NVDA').notes.some((n) => /Stock token/.test(n)));
+  assert.ok(p.tokens.find((t) => t.symbol === 'DUST').notes.some((n) => /more than it is worth/.test(n)));
+  assert.ok(p.tokens.find((t) => t.symbol === 'ODD').notes.some((n) => /typical 65,000 gas/.test(n)));
+  const fee = (66_000 + 65_000 + 65_000 + 21_000) * 20_000_000 / 1e18;
+  assert.ok(Math.abs(p.gas.feeEth - fee) < 1e-15);
+  assert.ok(Math.abs(p.eth.keepEth - 2 * fee) < 1e-15);
+  assert.ok(Math.abs(p.eth.sendEth - (0.01 - 2 * fee)) < 1e-12);
+  assert.ok(p.warnings.some((w) => /7702/.test(w)) && p.warnings.some((w) => /Approvals stay/.test(w)));
+  assert.equal(p.steps.at(-1).id, 'check');
+  assert.match(p.note, /never moves funds/);
+});
+
+test('move-out plan: no ETH to pay gas is said plainly, never a negative send', async () => {
+  const { buildPlan } = await import('../lib/moveout.mjs');
+  const p = buildPlan({ address: '0x1', key: { exposed: true }, totalUsd: 50, sources: { ethUsd: 3000 }, holdings: [{ symbol: 'ETH', address: null, amount: 0.0000001, usd: 0.0003 }, { symbol: 'USDG', address: '0xa', amount: 50, usd: 50 }] }, { gasPrice: 1_000_000_000n, items: [{ address: null, gas: 21_000n }, { address: '0xa', gas: 66_000n }] });
+  assert.equal(p.eth.sendEth, 0);
+  assert.ok(p.warnings.some((w) => /less than the about/.test(w)));
+});
