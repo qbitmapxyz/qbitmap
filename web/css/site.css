@@ -978,3 +978,21 @@ ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric:
 .mo-h { font: 600 1rem/1.3 var(--body); color: var(--text); margin: var(--s4) 0 var(--s1); }
 .mo-when { font-size: .9375rem; line-height: 1.55; color: var(--text-2); margin: 0; }
 .mo-trig li { border-inline-start-color: var(--text-3); color: var(--text-2); }
+/* motion: things that appear in answer to an action arrive instead of popping (rise-s = 8px + fade) */
+@media (prefers-reduced-motion: no-preference) {
+  .moveout:not([hidden]) > * { animation: rise-s 260ms var(--ease-out) both; }
+  .mo-steps > li { animation: rise-s 280ms var(--ease-out) both; animation-delay: calc(40ms + var(--n, 0) * 45ms); }
+  .mo-steps > li:nth-child(1) { --n: 0; } .mo-steps > li:nth-child(2) { --n: 1; } .mo-steps > li:nth-child(3) { --n: 2; }
+  .mo-steps > li:nth-child(4) { --n: 3; } .mo-steps > li:nth-child(n+5) { --n: 4; }
+  main details[open] > :not(summary) { animation: rise-s 220ms var(--ease-out) both; }
+  .ck-reasons > li { animation: rise-s 240ms var(--ease-out) both; }
+  .ck-reasons > li:nth-child(2) { animation-delay: 50ms; } .ck-reasons > li:nth-child(3) { animation-delay: 90ms; } .ck-reasons > li:nth-child(n+4) { animation-delay: 120ms; }
+  .plist > li, .qlist > li { animation: rise-s 300ms var(--ease-out) both; }
+  .plist > li:nth-child(2), .qlist > li:nth-child(2) { animation-delay: 50ms; }
+  .plist > li:nth-child(3), .qlist > li:nth-child(3) { animation-delay: 90ms; }
+  .plist > li:nth-child(4), .qlist > li:nth-child(4) { animation-delay: 120ms; }
+  .plist > li:nth-child(n+5), .qlist > li:nth-child(n+5) { animation-delay: 140ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moveout:not([hidden]) > *, main details[open] > :not(summary) { animation: fade 200ms ease both; }
+}
