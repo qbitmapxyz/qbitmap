@@ -66,6 +66,8 @@ JSON, free, rate limited (a burst of 20 new scans, then one every two seconds pe
 | `GET /api/v1/board` | the protocol control board |
 | `GET /og/{address}.png` | the share image for one result |
 
+From a terminal, with no install: `npx qbitmap <address>` or `npx qbitmap check <contract>` ([npm](https://www.npmjs.com/package/qbitmap), source in [cli/](cli/)).
+
 Details: https://qbitmap.xyz/api/. Please credit "Qbitmap" with a link when you show the data.
 
 ## Privacy

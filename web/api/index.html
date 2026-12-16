@@ -27,6 +27,11 @@
   <h1>API</h1>
   <p class="lead">Free, no key, JSON over HTTPS. Rate limited to a burst of 20 new scans, then one every two seconds per client; a cached result does not count. Please credit “Qbitmap” with a link when you show the data.</p>
 
+  <h2>From the terminal</h2>
+  <pre tabindex="0"><code>npx qbitmap 0x284828d331f387e1a6ed6e6d01f8c4b0c4e20d74
+npx qbitmap check {contract}</code></pre>
+  <p>The <a href="https://www.npmjs.com/package/qbitmap">qbitmap</a> package on npm prints the same result in a terminal, adds <code>--json</code> and <code>--fail-below B</code> for scripts, and exports <code>scan</code> and <code>check</code> for Node 20 and newer. No dependencies; source in <a href="https://github.com/qbitmapxyz/qbitmap/tree/main/cli">cli/</a>.</p>
+
   <h2>Scan a wallet</h2>
   <pre tabindex="0"><code>GET /api/v1/scan/{address}</code></pre>
   <p>Returns the grade, score and factors, the account’s key state and EIP-7702 delegate, priced holdings, every live approval with what it puts at risk and who controls the spender, ordered fixes, and a <code>coverage</code> block that says which layers answered. A result is served from cache for 60 seconds; the last one per address is kept up to a day as a fallback.</p>
