@@ -1025,3 +1025,18 @@ ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric:
   .ck-row { margin-inline-start: 0; }
   .ck-row + .ev, .ck-row ~ .ev { margin-inline-start: var(--s3); }
 }
+/* until the vortex script runs, a still one-bit disc holds its place: no black hole on slow phones */
+.now-vortex { opacity: 1; }
+.now-vortex::before { content: ''; position: absolute; inset: 18% 12%; background: repeating-conic-gradient(var(--text-3) 0 25%, transparent 0 50%) 0 0 / 4px 4px; -webkit-mask: radial-gradient(closest-side, #000 0 22%, transparent 24% 34%, rgba(0,0,0,.6) 36% 62%, transparent 72%); mask: radial-gradient(closest-side, #000 0 22%, transparent 24% 34%, rgba(0,0,0,.6) 36% 62%, transparent 72%); transform: scaleY(.42); opacity: .55; transition: opacity 600ms var(--ease-out); pointer-events: none; }
+.now-vortex.on::before { opacity: 0; }
+/* spender row: the note on its own line, then one action line: Revoke · Check it · Explorer */
+.auth .sub .found { display: block; }
+@media (max-width: 760px) {
+  .auth .rv-row { display: inline-flex; inline-size: auto; }
+  .auth .rv-row + .ck-row { margin-inline-start: var(--s3); }
+  .fx > div { grid-template-columns: minmax(0, 1fr) auto; }
+}
+.fx dd { white-space: nowrap; }
+.share .act .g.ag { inline-size: 16px; block-size: 16px; vertical-align: -3px; }
+.icon-btn .g.ag { inline-size: 16px; block-size: 16px; }
+@media (max-width: 760px) { .auth .sub .ck-row + .ev { margin-inline-start: var(--s3); } }
