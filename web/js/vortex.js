@@ -79,8 +79,8 @@ export function createVortex(canvas, { reduced = false } = {}) {
       if (mode[k] === 2) {
         // jet: leaves the funnel top and arcs up and to the left, fanning out
         const t = jt[k];
-        x = -0.22 - R_IN * 3.5 - t * 0.95 + lane[k] * 0.05 * t; y = 0.08 * lane[k] * t; h = TOP + t * 0.26 - t * t * 0.16;
-        bright = 0.38 * (1 - t);
+        x = -0.08 - t * 0.55 + lane[k] * (0.12 + 0.3 * t) * (0.4 + t); y = 0.25 * lane[k] * t; h = TOP + t * 0.45;
+        bright = 0.32 * (1 - t) * (1 - t);
         // the jet is fixed to the view, not to the spinning disk
         const sx = cx0 + x * scale, syy = cy0 - h * ce * scale - y * se * scale;
         plot(sx, syy, bright, hot[k]);

@@ -789,7 +789,7 @@ main > section.back { padding-top: clamp(112px, 15vh, 148px); }
   .r-top { column-gap: 20px; }
   .r-top .grade { font-size: 5.5rem; padding-inline-end: .12em; }
 }
-.faq-seal { font: italic 400 clamp(1.5rem, 2.2vw, 2rem)/1.2 var(--display); color: var(--text); margin: var(--s5) 0 0; max-width: 18ch; }
+.faq-seal { font: italic 400 clamp(1.25rem, 1.7vw, 1.625rem)/1.25 var(--display); color: var(--text); margin: var(--s5) 0 0; max-width: 26ch; }
 @media (max-width: 759px) { .hero-copy { padding-bottom: 14px; } }
 @media (min-width: 1081px) { .r-cols:not(.r-lower) > .r-main { position: sticky; top: 24px; } }
 /* round 22 */
@@ -931,3 +931,9 @@ h1.words { padding-bottom: .3em; }
   .step h3 { color: var(--text); }
   .result h3.sec { margin-top: var(--s6); }
 }
+
+/* audit 2 */
+.scan:focus-within { outline: 1.5px solid var(--text); outline-offset: 6px; box-shadow: none; }
+.auth .found, .found { font-size: .8125rem; color: var(--text-2); }
+.result .act { min-width: 44px; justify-content: center; }
+@media (max-width: 760px) { .result .act { display: inline-flex; align-items: center; min-height: 44px; } details > summary { padding-block: 12px; } .now-vortex { margin-inline: 0; } }
