@@ -1,6 +1,6 @@
 # Qbitmap
 
-**Is your Robinhood Chain wallet ready for quantum?** Paste an address and see three things in about two seconds:
+**Is your Robinhood Chain wallet ready for quantum?** Paste an address and see three things, usually within a few seconds (live median and 95th percentile are public at [/health](https://qbitmap.xyz/health)):
 
 - how much of the balance sits behind a public key that a future quantum computer could attack,
 - every contract that can already move the wallet's tokens today (ERC-20 approvals, Permit2, EIP-7702 delegation),
@@ -20,6 +20,21 @@ Live at **https://qbitmap.xyz**. Free, read-only, no wallet connection needed to
 Every number on a result links to the explorer. The [methodology](https://qbitmap.xyz/methodology/) page lists the four factors and their weights (key 30, value 25, authorities 25, control 20), and what a scan cannot see.
 
 A grade describes exposure today. It is not a forecast of when quantum computers arrive, and nothing here is "quantum-proof".
+
+## Verify it yourself
+
+Nothing here asks to be trusted.
+
+- **The live site runs this repo.** [/health](https://qbitmap.xyz/health) returns `build.commit`, and the footer of every page links to that commit. Compare it with the history here.
+- **Every finding links to the chain.** Each spender, delegate and contract in a result has an explorer link, so you can check an approval or a code hash on [Blockscout](https://robinhoodchain.blockscout.com) without us.
+- **The API returns the raw reading.** `curl https://qbitmap.xyz/api/v1/scan/<address>` gives the same JSON the page draws, with sources and the time of each read.
+- **The scoring is code you can run.** `lib/score.mjs` holds every weight; `npm test` runs the unit tests and `npm run golden` replays real addresses against the live chain.
+- **No third parties in the page.** The browser talks only to qbitmap.xyz. No analytics script, no ad pixel; visits are counted on our server without names, IPs or addresses.
+- **The repository is new.** Qbitmap was started on 15 December 2026 and built in public; the commit history is short because the project is short.
+
+## No token
+
+Qbitmap has no token, no airdrop and no presale. Anyone selling a Qbitmap token is not us. The only official places are qbitmap.xyz and github.com/qbitmapxyz.
 
 ## Run it locally
 
@@ -56,8 +71,9 @@ Details: https://qbitmap.xyz/api/. Please credit "Qbitmap" with a link when you 
 ## Privacy
 
 - Scanning needs no wallet connection, account or signature. A signature is asked for only when you press Revoke, and your wallet shows the exact `approve(spender, 0)` call first.
-- Results are cached on the server for up to a day, keyed by address. Addresses are never stored together with an IP address, and the web server keeps no access log on paths that carry an address.
-- "Watch" stores only the address and the browser's push endpoint. Turning it off deletes both.
+- A result is served from cache for 60 seconds; the last one per address is kept up to a day as a fallback. Addresses are never stored together with an IP address, and the web server keeps no access log.
+- To read a wallet we call other services: the scanned address goes to Blockscout’s API for its approval history, spender contracts go to Sourcify and an Ethereum RPC (publicnode) to check their source, token addresses go to GeckoTerminal for prices, and stock-token logos load from Robinhood’s CDN.
+- "Watch" stores the address, the browser's push endpoint, the last reading of that wallet and up to 7 days of notification texts. Turning it off deletes the push endpoint; the reading stays only while another browser watches the same wallet.
 - Event counts are per-day totals with no identity.
 
 ## Layout

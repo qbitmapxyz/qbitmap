@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { gzipSync, brotliCompressSync, constants as zlibConstants } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { scan, isAddress } from '../lib/scan.mjs';
 import { checkSpender } from '../lib/spender.mjs';
@@ -30,7 +31,10 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const cache = new Map();
 const CACHE_MS = Number(process.env.CACHE_MS || 60_000);
 const BRAND = process.env.BRAND_NAME || 'Qbitmap';
-const LLMS = () => `# Qbitmap\n\n> Quantum readiness for Robinhood Chain wallets. Paste an address to get a grade (A to F), how much of the balance sits behind an exposed public key, every contract that can move the wallet's tokens today (approvals, Permit2, EIP-7702 delegation), and the first thing to fix. Free, read-only, no wallet connection. Built on Robinhood Chain; not affiliated with Robinhood.\n\n## Pages\n\n- [Scan a wallet](${SITE}/): the main tool\n- [Methodology](${SITE}/methodology/): the four factors, their weights, data sources and limits\n- [Public API](${SITE}/api/): JSON endpoints, rate limited\n\n## Notes\n\nGrades describe exposure, not a prediction of when quantum computers arrive. Data is read live from the chain; results are cached on the server for up to a day.\n`;
+const LLMS = () => `# Qbitmap\n\n> Quantum readiness for Robinhood Chain wallets. Paste an address to get a grade (A to F), how much of the balance sits behind an exposed public key, every contract that can move the wallet's tokens today (approvals, Permit2, EIP-7702 delegation), and the first thing to fix. Free, read-only, no wallet connection. Built on Robinhood Chain; not affiliated with Robinhood.\n\n## Pages\n\n- [Scan a wallet](${SITE}/): the main tool\n- [Methodology](${SITE}/methodology/): the four factors, their weights, data sources and limits\n- [Public API](${SITE}/api/): JSON endpoints, rate limited\n\n## Notes\n\nGrades describe exposure, not a prediction of when quantum computers arrive. Data is read live from the chain; a result is served from cache for 60 seconds, and the last one per address is kept up to a day as a fallback.\n`;
+// The commit this server runs, written to ./BUILD at deploy time, so anyone can match the live site to the public repo.
+const BUILD = (() => { try { const v = readFileSync(new URL('../BUILD', import.meta.url), 'utf8').trim(); return /^[0-9a-f]{40}$/.test(v) ? v : null; } catch { return null; } })();
+const REPO = 'https://github.com/qbitmapxyz/qbitmap';
 const SITE = (process.env.SITE_URL || `http://localhost:${process.env.PORT || 5490}`).replace(/\/$/, '');
 if (process.env.METRICS !== '0') openMetrics();
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
@@ -232,7 +236,8 @@ async function fileEntry(file, path) {
     const page = path.endsWith('/') || path.endsWith('.html') ? path.replace(/index\.html$/, '') : path + '/';
     let t = raw.toString('utf8')
       .replace(/(<meta (?:property|name)="(?:og:image|twitter:image)" content=")\//g, `$1${SITE}/`)
-      .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}${page}">`);
+      .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}${page}">`)
+      .replace('<span id="build-line"></span>', BUILD ? `<a id="build-line" href="${REPO}/commit/${BUILD}" rel="noopener">Running ${BUILD.slice(0, 7)}</a>` : '<span id="build-line">Running a local build</span>');
     if (!/rel="canonical"/.test(t) && !file.endsWith('404.html')) t = t.replace('</head>', `<link rel="canonical" href="${SITE}${page}">\n</head>`);
     raw = Buffer.from(t);
   }
@@ -271,7 +276,7 @@ async function route(req, res) {
   if (url.pathname === '/robots.txt') { res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' }); return res.end(`User-agent: *\nAllow: /\nDisallow: /api/v1/\nSitemap: ${SITE}/sitemap.xml\n`); }
   if (url.pathname === '/sitemap.xml') { res.writeHead(200, { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' }); return res.end(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/methodology/', '/api/'].map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('')}</urlset>\n`); }
   if (url.pathname === '/health' && !allow(clientIp(req))) return json(res, 429, { error: 'Too many requests.' }, { 'retry-after': '5' });
-  if (url.pathname === '/health') return json(res, 200, { ok: true, watch: process.env.WATCH !== '0' ? watchStats() : null, uptime: Math.round(process.uptime()), cacheSize: cache.size, scans: stats.scans, failures: stats.failures, staleServed: stats.stale, lastOkAt: stats.lastOkAt, p50ms: pct(stats.lastMs, 0.5), p95ms: pct(stats.lastMs, 0.95), upstream, follower: process.env.FOLLOWER === '0' ? 'off' : cachedStoreStats(), deepQueue: DEEP_ON ? deepQueueLength() : 'off', rpcGate: gateState(), recentErrors: errors.slice(-5) });
+  if (url.pathname === '/health') return json(res, 200, { ok: true, build: BUILD ? { commit: BUILD, source: `${REPO}/commit/${BUILD}` } : { commit: null, note: 'local build, not deployed' }, watch: process.env.WATCH !== '0' ? watchStats() : null, uptime: Math.round(process.uptime()), cacheSize: cache.size, scans: stats.scans, failures: stats.failures, staleServed: stats.stale, lastOkAt: stats.lastOkAt, p50ms: pct(stats.lastMs, 0.5), p95ms: pct(stats.lastMs, 0.95), upstream, follower: process.env.FOLLOWER === '0' ? 'off' : cachedStoreStats(), deepQueue: DEEP_ON ? deepQueueLength() : 'off', rpcGate: gateState(), recentErrors: errors.slice(-5) });
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   return serveStatic(req, res, url.pathname);
 }

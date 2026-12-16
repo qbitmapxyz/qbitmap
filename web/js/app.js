@@ -294,7 +294,7 @@ async function run(addr, { from = 'form', quiet = false, fresh = false } = {}) {
     if (e.name === 'AbortError' && ctl !== inflight) return; // superseded by a newer scan
     field.setLoading(false); status.removeAttribute('aria-busy');
     status.dataset.state = 'error';
-    status.textContent = e.status === 429 ? 'Too many scans in a row. Wait five seconds and try again.' : e.name === 'TimeoutError' || e.name === 'AbortError' ? 'Robinhood Chain took longer than 25 seconds. Your address was not stored. Try again.' : e instanceof TypeError ? 'Couldn’t reach Qbitmap. Check your connection and try again.' : e.message;
+    status.textContent = e.status === 429 ? 'Too many scans in a row. Wait five seconds and try again.' : e.name === 'TimeoutError' || e.name === 'AbortError' ? 'Robinhood Chain took longer than 25 seconds. The scan may still finish on our side; try again in a moment.' : e instanceof TypeError ? 'Couldn’t reach Qbitmap. Check your connection and try again.' : e.message;
   } finally { clearInterval(ticker); clearTimeout(slow); if (ctl === inflight) { go.removeAttribute('aria-busy'); delete form.dataset.busy; } }
 }
 function pollDeep(addr) {
@@ -527,12 +527,12 @@ async function loadBoard() {
       <p class="meta">Read ${new Date(b.builtAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })} (${ago(b.builtAt)}), rebuilt every 6 hours. ${esc(b.method)}</p>`;
     requestAnimationFrame(() => $$('.tvl-strip canvas', body).forEach((cv) => { cv.style.flexGrow = cv.dataset.w; }));
     requestAnimationFrame(() => requestAnimationFrame(() => { $$('.tvl-strip canvas', body).forEach((cv) => drawBar(cv, 1, { color: cv.dataset.hot === '1' ? '#ff5c8a' : '#f4f4f1', rows: 42, cell: 1, density: Number(cv.dataset.d), hatch: cv.dataset.unk === '1' })); placeTvlLabels(body); setTimeout(() => { $$('.tvl-strip canvas', body).forEach((cv) => drawBar(cv, 1, { color: cv.dataset.hot === '1' ? '#ff5c8a' : '#f4f4f1', rows: 42, cell: 1, density: Number(cv.dataset.d), hatch: cv.dataset.unk === '1' })); placeTvlLabels(body); }, 950); }));
-    const ORDER = { shipped: 0, partial: 1, 'claim only': 2 };
+    const ORDER = { shipped: 0, partial: 1, 'claim only': 2, 'not a PQ claim': 3 };
     claims.innerHTML = `<ul class="qlist">${[...b.pq].sort((x, y) => ORDER[x.class] - ORDER[y.class]).map((p) => `<li data-class="${esc(p.class)}">
-      <div class="qn"><b>${esc(p.name)}</b><span class="qc">${TONE_G[p.class === 'shipped' ? 'good' : p.class === 'partial' ? 'mid' : 'bad']}${esc(p.class)}</span></div>
+      <div class="qn"><b>${esc(p.name)}</b><span class="qc">${TONE_G[p.class === 'shipped' || p.class === 'not a PQ claim' ? 'good' : p.class === 'partial' ? 'mid' : 'bad']}${esc(p.class)}</span></div>
       <div class="qd"><p><span class="q-claim">Claims:</span> ${esc(p.claim)}${p.algorithms.length && !p.algorithms.some((x) => p.claim.includes(x)) ? ` (${esc(p.algorithms.join(', '))})` : ''}.</p><p><span class="q-claim">On-chain:</span> ${esc(p.why)} ${p.notes ? esc(p.notes) : ''}</p>
       <p class="links">${[...p.contracts.map((c) => `<a href="${esc(c.evidence)}" target="_blank" rel="noopener">${esc(c.name || c.role)}</a>`), p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">source</a>` : '', p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">site</a>` : ''].filter(Boolean).join(', ')}</p></div>
-    </li>`).join('')}</ul><p class="meta">Classes: shipped = a post-quantum verifier deployed on Robinhood Chain with verified source; partial = public code, but nothing post-quantum live on mainnet; claim only = no code found. Checked ${new Date(b.builtAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}. A project missing? Tell us.</p>`;
+    </li>`).join('')}</ul><p class="meta">Classes: shipped = a post-quantum verifier deployed on Robinhood Chain with verified source; partial = public code, but nothing post-quantum live on mainnet; claim only = no code found; not a PQ claim = a tool that never claimed post-quantum security, listed so you can see it was checked. Checked ${new Date(b.builtAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}. A project missing? Tell us.</p>`;
   } catch {
     body.innerHTML = '<p class="loading-line">The protocol board is being rebuilt from the chain. Check back in a minute.</p>';
     claims.innerHTML = '<p class="loading-line">Not available right now.</p>';

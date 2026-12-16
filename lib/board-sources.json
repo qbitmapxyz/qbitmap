@@ -1,41 +1,228 @@
 {
   "note": "Inputs only: names, TVL and addresses with the page each came from (research/protocols.md, research/pq-claims.md, checked 2026-12-15). Everything about control and code is read live by lib/board.mjs.",
-  "tvl": { "source": "https://api.llama.fi/protocols", "chainName": "Robinhood Chain", "chainTvlUsd": 943800000, "at": "2026-12-15T11:29:00Z" },
+  "tvl": {
+    "source": "https://api.llama.fi/protocols",
+    "chainName": "Robinhood Chain",
+    "chainTvlUsd": 943800000,
+    "at": "2026-12-15T11:29:00Z"
+  },
   "protocols": [
-    { "name": "Morpho Blue", "category": "Lending", "tvlUsd": 631160860, "contracts": [
-      { "role": "Morpho Blue singleton (holds all market collateral)", "address": "0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010", "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/morpho-blue/config.js" } ] },
-    { "name": "Steakhouse Financial", "category": "Risk curator (inside Morpho)", "tvlUsd": 575205566, "overlaps": "Morpho Blue", "contracts": [
-      { "role": "Steakhouse USDG vault (steakUSDG)", "address": "0xBeEff033F34C046626B8D0A041844C5d1A5409dd", "source": "https://app.morpho.org/robinhood-chain/vault/0xBeEff033F34C046626B8D0A041844C5d1A5409dd/steakhouse-usdg" } ] },
-    { "name": "Uniswap V4", "category": "DEX", "tvlUsd": 88375462, "contracts": [
-      { "role": "PoolManager (holds all v4 liquidity)", "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951", "source": "https://developers.uniswap.org/docs/protocols/v4/deployments" },
-      { "role": "PositionManager (approved by LPs)", "address": "0x58daec3116aae6d93017baaea7749052e8a04fa7", "source": "https://developers.uniswap.org/docs/protocols/v4/deployments" } ] },
-    { "name": "Lighter (Robinhood perps)", "category": "Derivatives", "tvlUsd": 84099674, "contracts": [
-      { "role": "ZkLighter proxy (holds margin, pays withdrawals)", "address": "0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d", "source": "https://docs.robinhood.com/chain/lighter-domains" } ] },
-    { "name": "Arcus Perps", "category": "Derivatives", "tvlUsd": 49079210, "incident": { "date": "2026-11-10", "text": "Subaccount accounting bug; Arcus says it was patched and covered from treasury.", "source": "https://api.llama.fi/hacks" }, "contracts": [
-      { "role": "pToken factory (perp-account vaults)", "address": "0x9c3663FA9ab976E67B42939486EC4966Cb41a0BB", "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/arcus-ptokens/index.js" } ] },
-    { "name": "Uniswap V3", "category": "DEX", "tvlUsd": 48541644, "contracts": [
-      { "role": "NonfungiblePositionManager (approved by LPs)", "address": "0x73991a25c818bf1f1128deaab1492d45638de0d3", "source": "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-robinhood-chain-deployments" },
-      { "role": "SwapRouter02 (approved by traders)", "address": "0xcaf681a66d020601342297493863e78c959e5cb2", "source": "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-robinhood-chain-deployments" } ] },
-    { "name": "Grove Finance", "category": "Capital allocator", "tvlUsd": 15181353, "contracts": [
-      { "role": "ALM proxy (holds USDG)", "address": "0x29626c2d8Ca49A51E4dECEEc5499e52983c42BD5", "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/grove/index.js" } ] },
-    { "name": "Spark Savings", "category": "Yield", "tvlUsd": 7120287, "contracts": [
-      { "role": "spUSDG vault (ERC-4626)", "address": "0xde770c84FE66E063336b31737cFE9790f18c4087", "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/spark-savings/index.js" } ] }
+    {
+      "name": "Morpho Blue",
+      "category": "Lending",
+      "tvlUsd": 631160860,
+      "contracts": [
+        {
+          "role": "Morpho Blue singleton (holds all market collateral)",
+          "address": "0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010",
+          "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/morpho-blue/config.js"
+        }
+      ]
+    },
+    {
+      "name": "Steakhouse Financial",
+      "category": "Risk curator (inside Morpho)",
+      "tvlUsd": 575205566,
+      "overlaps": "Morpho Blue",
+      "contracts": [
+        {
+          "role": "Steakhouse USDG vault (steakUSDG)",
+          "address": "0xBeEff033F34C046626B8D0A041844C5d1A5409dd",
+          "source": "https://app.morpho.org/robinhood-chain/vault/0xBeEff033F34C046626B8D0A041844C5d1A5409dd/steakhouse-usdg"
+        }
+      ]
+    },
+    {
+      "name": "Uniswap V4",
+      "category": "DEX",
+      "tvlUsd": 88375462,
+      "contracts": [
+        {
+          "role": "PoolManager (holds all v4 liquidity)",
+          "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+          "source": "https://developers.uniswap.org/docs/protocols/v4/deployments"
+        },
+        {
+          "role": "PositionManager (approved by LPs)",
+          "address": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+          "source": "https://developers.uniswap.org/docs/protocols/v4/deployments"
+        }
+      ]
+    },
+    {
+      "name": "Lighter (Robinhood perps)",
+      "category": "Derivatives",
+      "tvlUsd": 84099674,
+      "contracts": [
+        {
+          "role": "ZkLighter proxy (holds margin, pays withdrawals)",
+          "address": "0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d",
+          "source": "https://docs.robinhood.com/chain/lighter-domains"
+        }
+      ]
+    },
+    {
+      "name": "Arcus Perps",
+      "category": "Derivatives",
+      "tvlUsd": 49079210,
+      "incident": {
+        "date": "2026-11-10",
+        "text": "Subaccount accounting bug; Arcus says it was patched and covered from treasury.",
+        "source": "https://api.llama.fi/hacks"
+      },
+      "contracts": [
+        {
+          "role": "pToken factory (perp-account vaults)",
+          "address": "0x9c3663FA9ab976E67B42939486EC4966Cb41a0BB",
+          "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/arcus-ptokens/index.js"
+        }
+      ]
+    },
+    {
+      "name": "Uniswap V3",
+      "category": "DEX",
+      "tvlUsd": 48541644,
+      "contracts": [
+        {
+          "role": "NonfungiblePositionManager (approved by LPs)",
+          "address": "0x73991a25c818bf1f1128deaab1492d45638de0d3",
+          "source": "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-robinhood-chain-deployments"
+        },
+        {
+          "role": "SwapRouter02 (approved by traders)",
+          "address": "0xcaf681a66d020601342297493863e78c959e5cb2",
+          "source": "https://developers.uniswap.org/docs/protocols/v3/deployments/v3-robinhood-chain-deployments"
+        }
+      ]
+    },
+    {
+      "name": "Grove Finance",
+      "category": "Capital allocator",
+      "tvlUsd": 15181353,
+      "contracts": [
+        {
+          "role": "ALM proxy (holds USDG)",
+          "address": "0x29626c2d8Ca49A51E4dECEEc5499e52983c42BD5",
+          "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/grove/index.js"
+        }
+      ]
+    },
+    {
+      "name": "Spark Savings",
+      "category": "Yield",
+      "tvlUsd": 7120287,
+      "contracts": [
+        {
+          "role": "spUSDG vault (ERC-4626)",
+          "address": "0xde770c84FE66E063336b31737cFE9790f18c4087",
+          "source": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/spark-savings/index.js"
+        }
+      ]
+    }
   ],
   "assets": [
-    { "name": "USDG", "role": "Stablecoin most balances sit in", "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168", "source": "research/protocols.md" },
-    { "name": "WETH", "role": "Wrapped ether", "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73", "source": "research/protocols.md" },
-    { "name": "TSLA (stock token)", "role": "Example stock token", "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d", "source": "research/protocols.md" }
+    {
+      "name": "USDG",
+      "role": "Stablecoin most balances sit in",
+      "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "source": "research/protocols.md"
+    },
+    {
+      "name": "WETH",
+      "role": "Wrapped ether",
+      "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+      "source": "research/protocols.md"
+    },
+    {
+      "name": "TSLA (stock token)",
+      "role": "Example stock token",
+      "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+      "source": "research/protocols.md"
+    }
   ],
   "pq": [
-    { "name": "Hashfort verifiers (used by Crusader Vault)", "claim": "ML-DSA-65 and SLH-DSA-SHA2-128s signature verification on-chain", "algorithms": ["ML-DSA-65", "SLH-DSA-SHA2-128s"], "contracts": [
-        { "role": "MLDSA65Verifier", "address": "0xA6a6811188769EA93cB97629EDBC2588F417DbE2", "source": "https://sourcify.dev/server/v2/contract/4663/0xA6a6811188769EA93cB97629EDBC2588F417DbE2" },
-        { "role": "SLHDSA128sVerifier", "address": "0x4b2089E758B83b6fcd7F07C7F0D3195BBf25E716", "source": "https://github.com/crusadervault/crusader-vault" } ], "repo": "https://github.com/crusadervault/crusader-vault", "notes": "Crusader's own vault factory is not deployed yet." },
-    { "name": "Qward", "claim": "Quantum-resistant vault with Winternitz one-time signatures", "algorithms": ["WOTS (w=16)"], "contracts": [
-        { "role": "QwardVault (deployed)", "address": "0x692a9e52c14Eab358a51712CCb8188e132bba3E7", "source": "https://github.com/qwardlabs/qward" } ], "repo": "https://github.com/qwardlabs/qward", "notes": "The deployed vault is a keccak commit-reveal two-factor vault; the WOTS verifier is in the repo but not deployed." },
-    { "name": "Shorproof", "claim": "Post-quantum pool with WOTS admin keys and X-Wing encryption", "algorithms": ["WOTS + Merkle", "X-Wing (ML-KEM-768 + X25519)"], "contracts": [], "testnetOnly": true, "repo": "https://github.com/OoJae/shorproof", "notes": "Contracts are on testnet 46630; on mainnet only the token is deployed." },
-    { "name": "QuantHood", "claim": "Quantum early warning and PQ key registration", "algorithms": ["ML-DSA-44 (checked off-chain)"], "contracts": [
-        { "role": "QuanthoodVault", "address": "0x3Fdcd291DC7e86cfde3Fc650608D1C660F42CE50", "source": "https://github.com/QuantHood/quanthood" } ], "repo": "https://github.com/QuantHood/quanthood", "notes": "Contracts store a hash of a PQ public key; no on-chain PQ verification." },
-    { "name": "Quantum Flare", "claim": "Quantum exposure scanner", "algorithms": [], "contracts": [], "repo": "https://github.com/quantumflarefun/quantumflare", "notes": "A scanner, no PQ contracts." },
-    { "name": "Mekiba", "claim": "Quantum-first Web3 toolkit citing NIST FIPS 203–205", "algorithms": [], "contracts": [], "site": "https://mekiba.si", "notes": "Standards are named; no scheme in code and no contracts found." }
+    {
+      "name": "Hashfort verifiers (used by Crusader Vault)",
+      "claim": "ML-DSA-65 and SLH-DSA-SHA2-128s signature verification on-chain",
+      "algorithms": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "contracts": [
+        {
+          "role": "MLDSA65Verifier",
+          "address": "0xA6a6811188769EA93cB97629EDBC2588F417DbE2",
+          "source": "https://sourcify.dev/server/v2/contract/4663/0xA6a6811188769EA93cB97629EDBC2588F417DbE2"
+        },
+        {
+          "role": "SLHDSA128sVerifier",
+          "address": "0x4b2089E758B83b6fcd7F07C7F0D3195BBf25E716",
+          "source": "https://github.com/crusadervault/crusader-vault"
+        }
+      ],
+      "repo": "https://github.com/crusadervault/crusader-vault",
+      "notes": "Crusader's own vault factory is not deployed yet."
+    },
+    {
+      "name": "Qward",
+      "claim": "Quantum-resistant vault with Winternitz one-time signatures",
+      "algorithms": [
+        "WOTS (w=16)"
+      ],
+      "contracts": [
+        {
+          "role": "QwardVault (deployed)",
+          "address": "0x692a9e52c14Eab358a51712CCb8188e132bba3E7",
+          "source": "https://github.com/qwardlabs/qward"
+        }
+      ],
+      "repo": "https://github.com/qwardlabs/qward",
+      "notes": "The deployed vault is a keccak commit-reveal two-factor vault; the WOTS verifier is in the repo but not deployed."
+    },
+    {
+      "name": "Shorproof",
+      "claim": "Post-quantum pool with WOTS admin keys and X-Wing encryption",
+      "algorithms": [
+        "WOTS + Merkle",
+        "X-Wing (ML-KEM-768 + X25519)"
+      ],
+      "contracts": [],
+      "testnetOnly": true,
+      "repo": "https://github.com/OoJae/shorproof",
+      "notes": "Contracts are on testnet 46630; on mainnet only the token is deployed."
+    },
+    {
+      "name": "QuantHood",
+      "claim": "Quantum early warning and PQ key registration",
+      "algorithms": [
+        "ML-DSA-44 (checked off-chain)"
+      ],
+      "contracts": [
+        {
+          "role": "QuanthoodVault",
+          "address": "0x3Fdcd291DC7e86cfde3Fc650608D1C660F42CE50",
+          "source": "https://github.com/QuantHood/quanthood"
+        }
+      ],
+      "repo": "https://github.com/QuantHood/quanthood",
+      "notes": "Contracts store a hash of a PQ public key; no on-chain PQ verification."
+    },
+    {
+      "name": "Quantum Flare",
+      "claim": "Quantum exposure scanner",
+      "algorithms": [],
+      "contracts": [],
+      "repo": "https://github.com/quantumflarefun/quantumflare",
+      "notes": "A scanner. It makes no claim of post-quantum contracts, so there is nothing to wash.",
+      "notPqClaim": true
+    },
+    {
+      "name": "Mekiba",
+      "claim": "Quantum-first Web3 toolkit citing NIST FIPS 203–205",
+      "algorithms": [],
+      "contracts": [],
+      "site": "https://mekiba.si",
+      "notes": "Standards are named; no scheme in code and no contracts found."
+    }
   ]
 }

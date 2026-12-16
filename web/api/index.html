@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=81">
+<link rel="stylesheet" href="/css/site.css?v=82">
 <link rel="stylesheet" href="/css/doc.css?v=1">
 </head>
 <body class="doc">
@@ -29,7 +29,7 @@
 
   <h2>Scan a wallet</h2>
   <pre tabindex="0"><code>GET /api/v1/scan/{address}</code></pre>
-  <p>Returns the grade, score and factors, the account’s key state and EIP-7702 delegate, priced holdings, every live approval with what it puts at risk and who controls the spender, ordered fixes, and a <code>coverage</code> block that says which layers answered. Results are cached for a minute.</p>
+  <p>Returns the grade, score and factors, the account’s key state and EIP-7702 delegate, priced holdings, every live approval with what it puts at risk and who controls the spender, ordered fixes, and a <code>coverage</code> block that says which layers answered. A result is served from cache for 60 seconds; the last one per address is kept up to a day as a fallback.</p>
   <pre tabindex="0"><code>{
   "address": "0x2848…0d74", "grade": "C", "score": 56,
   "headline": { "exposedPct": 100, "exposedUsd": 71.45, "movablePct": 26.3, "movableUsd": 18.79 },
@@ -43,7 +43,7 @@
 
   <h2>Full-history progress</h2>
   <pre tabindex="0"><code>GET /api/v1/deep/{address}</code></pre>
-  <p><code>{ "status": "queued" | "running" | "done" | "none", "progress": 0.42, "events": 11 }</code></p>
+  <p>Off on qbitmap.xyz: it answers <code>{ "status": "off" }</code>, because full history comes from Blockscout’s API instead. A self-hosted copy started with <code>DEEP=1</code> walks the chain itself and answers <code>{ "status": "queued" | "running" | "done" | "none", "progress": 0.42, "events": 11 }</code>.</p>
 
   <h2>Protocol board and quantum claims</h2>
   <pre tabindex="0"><code>GET /api/v1/board</code></pre>
@@ -58,5 +58,9 @@ GET /r/{address}          the result page, with per-result preview tags</code></
   <p>Uptime, scan latency (p50, p95), upstream warm-up status and recent errors. It never lists addresses.</p>
   <p class="meta">Built on Robinhood Chain. Not affiliated with Robinhood.</p>
 </main>
+<footer class="foot">
+  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Qbitmap has no token; anyone selling one is not us. Never asks for a seed phrase or private key.</p>
+  <p class="foot-links"><a href="/">Scan a wallet</a><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><a href="https://github.com/qbitmapxyz/qbitmap" rel="noopener">Source</a><span id="build-line"></span></p>
+</footer>
 </body>
 </html>

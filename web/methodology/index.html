@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=81">
+<link rel="stylesheet" href="/css/site.css?v=82">
 <link rel="stylesheet" href="/css/doc.css?v=1">
 </head>
 <body class="doc">
@@ -48,7 +48,7 @@
     <li><b>Key state, delegation, balances:</b> the official Robinhood Chain RPC (<code>eth_getTransactionCount</code>, <code>eth_getCode</code>, <code>balanceOf</code> through Multicall3), read at scan time.</li>
     <li><b>Approvals:</b> every allowance is re-read with <code>allowance()</code> on the token, or <code>allowance()</code> on Permit2 (<code>0x0000…8BA3</code>), at scan time. Revoked or spent approvals never show, whatever the event history says.</li>
     <li><b>Prices:</b> ETH and USDG from the Chainlink feeds on Robinhood Chain. Stock tokens and other tokens from their GeckoTerminal pools; pools under $1,000 of liquidity are not used, and a holding larger than a quarter of its pool is marked as an estimate.</li>
-    <li><b>Names and verification:</b> Sourcify, by exact or partial source match on chain 4663.</li>
+    <li><b>Names and verification:</b> Sourcify, by exact or partial source match on chain 4663, or code byte-identical to a contract verified on Ethereum (checked through a public Ethereum RPC). Labels are cached.</li>
     <li><b>Who controls a spender:</b> the EIP-1967 implementation, admin and beacon slots, then <code>owner()</code> followed up to three hops, classified as a personal key, an EIP-7702 account, a Safe (threshold read on-chain), or a timelock (minimum delay read on-chain).</li>
   </ul>
 
@@ -56,9 +56,9 @@
   <p>Robinhood Chain has well over a hundred million blocks and roughly one approval event per block, so no tool reads a wallet’s whole history in two seconds over the public RPC. Each result lists exactly which of these layers answered:</p>
   <ol>
     <li>The 40 spenders most approved on Robinhood Chain, checked against every token the wallet holds.</li>
-    <li>Every approval the wallet signed in the newest 120,000 blocks (about three and a half hours).</li>
+    <li>Every approval the wallet signed in the newest 30,000 blocks (about the last hour).</li>
     <li>Every approval on the chain since our own index started, kept in our database as blocks arrive.</li>
-    <li>After a first scan, a background walk through the wallet’s full history, about 4,600 log queries. The result page shows its progress and picks it up when done.</li>
+    <li>The wallet’s full approval history from Blockscout’s API, when it answers within the scan’s time budget. A result that missed it says so and is marked provisional.</li>
   </ol>
 
   <h2>The protocol board</h2>
@@ -77,11 +77,15 @@
   </ul>
 
   <h2>Watch: what sends a notification</h2>
-  <p>About every 10 minutes we read each watched wallet again and compare it with the last reading. A notification goes out for: a new approval or Permit2 allowance; an allowance that grew or became unlimited; a new EIP-7702 delegate; and, for every contract the wallet has approved, a change in its deployed code, in its EIP-1967 implementation slot, or in its <code>owner()</code>. A grade that got worse is reported when nothing more specific explains it. Revokes and smaller allowances are good news and send nothing. A contract we could not read in a round is left out of the comparison, so a busy RPC never turns into a false alarm. The push itself carries no text: your browser fetches the note from us when it arrives.</p>
+  <p>About every 10 minutes we read each watched wallet again and compare it with the last reading. A notification goes out for: a new approval or Permit2 allowance; an allowance that grew or became unlimited; a new EIP-7702 delegate; and, for up to 12 contracts the wallet has approved, a change in its deployed code, in its EIP-1967 implementation slot, or in its <code>owner()</code>. A grade that got worse is reported when nothing more specific explains it. Revokes and smaller allowances are good news and send nothing. A contract we could not read in a round is left out of the comparison, so a busy RPC never turns into a false alarm. The push itself carries no text: your browser fetches the note from us when it arrives.</p>
   <h2>Privacy</h2>
-  <p>A scan needs no wallet connection and no sign-up. Revoke connects your wallet only to send that one <code>approve(spender, 0)</code> (or Permit2 <code>lockdown</code>) transaction, which your wallet shows you before you sign. Results are kept on the server for up to a day, keyed by address and never paired with an IP address, so the site can still answer while the chain’s RPC is down. Usage is counted per event per day with no IP, cookie or ID. Your history stays in your browser’s local storage. Watch keeps the watched address and your browser’s push address on our server, with no IP, and deletes both when you stop watching.</p>
+  <p>A scan needs no wallet connection and no sign-up. Revoke connects your wallet only to send that one <code>approve(spender, 0)</code> (or Permit2 <code>lockdown</code>) transaction, which your wallet shows you before you sign. A result is served from cache for 60 seconds, and the last one per address is kept up to a day so the site can still answer while the chain’s RPC is down. Results are keyed by address and never paired with an IP address; the web server keeps no access log. To read a wallet we call other services: the scanned address goes to Blockscout’s API for its approval history, spender contracts go to Sourcify and an Ethereum RPC (publicnode) to check their source, token addresses go to GeckoTerminal for prices, and stock-token logos load from Robinhood’s CDN. Usage is counted per event per day with no IP, cookie or ID. Your history stays in your browser’s local storage. Watch keeps the watched address, your browser’s push address, the last reading of that wallet and up to 7 days of notification texts, with no IP. Stopping deletes your push address; the reading stays only while another browser watches the same wallet.</p>
   <p class="meta">Built on Robinhood Chain. Not affiliated with Robinhood. Not financial advice.</p>
 </main>
+<footer class="foot">
+  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Qbitmap has no token; anyone selling one is not us. Never asks for a seed phrase or private key.</p>
+  <p class="foot-links"><a href="/">Scan a wallet</a><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><a href="https://github.com/qbitmapxyz/qbitmap" rel="noopener">Source</a><span id="build-line"></span></p>
+</footer>
 <script type="module" src="/js/method.js?v=1"></script>
 </body>
 </html>

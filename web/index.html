@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=81">
+<link rel="stylesheet" href="/css/site.css?v=82">
 </head>
 <body>
 <a class="skip" href="#addr">Skip to the scanner</a>
@@ -141,14 +141,14 @@
   <section class="faq" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions</h2>
     <div class="faq-aside"><p class="sub">A wallet scan reads the chain at the moment you ask. The protocol board is rebuilt every 6 hours and contract checks are kept for 10 minutes; each says when it was read. Spenders, delegates and contracts link to the explorer, so you can check them yourself.</p><p class="faq-seal">We will never ask for a seed phrase or a private key. Your wallet connects only when you press Revoke, to sign the transactions it shows you, one per approval.</p></div>
-    <details><summary>Do you need my wallet, a signature or a seed phrase?</summary><p>No. You paste a public address and we read public chain data. We never ask you to connect, sign or type a seed phrase or private key. Anyone who does is not us.</p></details>
+    <details><summary>Do you need my wallet, a signature or a seed phrase?</summary><p>Not to scan. You paste a public address and we read public chain data. Your wallet connects only if you press Revoke, to sign the <code>approve(spender, 0)</code> it shows you. We never ask for a seed phrase or private key; anyone who does is not us.</p></details>
     <details><summary>Can a quantum computer steal my funds today?</summary><p>No. No quantum computer today can derive a private key from a public key. The key-state factor measures what would be at stake if one could, so you can plan calmly. The approvals in your result are a risk today.</p></details>
     <details><summary>What can I do about quantum risk today?</summary><p>Keep long-term holdings on an address that has never sent a transaction: its public key has never been revealed. Revoke approvals you no longer use, because each spender’s admin key is another ECDSA key standing between a future attacker and your tokens. When Robinhood Chain ships quantum-safe accounts, move first what this page shows as most exposed.</p></details>
     <details><summary>Why is an approval “someone who can move my money”?</summary><p>An ERC-20 approval or Permit2 allowance lets the approved address call <code>transferFrom</code> on your tokens whenever it likes, up to the allowance. That is how swaps work, and it is also how most drains happen.</p></details>
-    <details><summary>How do I revoke an approval?</summary><p>Use your wallet’s approval settings, or a revoke tool that supports Robinhood Chain. Each finding links to the spender on the explorer. Check the site address before you sign anything, because fake revoke tools are a common phishing trick.</p></details>
+    <details><summary>How do I revoke an approval?</summary><p>Press Revoke next to the finding: your wallet shows the exact <code>approve(spender, 0)</code> before you sign, and the page reads the chain again afterwards. You can also use your wallet’s approval settings or Blockscout. Each finding links to the spender on the explorer. Check the site address before you sign anything, because fake revoke tools are a common phishing trick.</p></details>
     <details><summary>Does grade A mean my wallet is safe?</summary><p>It means the four factors we measure are low. It says nothing about phishing, malware on your device or tokens on other chains. Read it as “nothing obvious to fix here”, not as a guarantee.</p></details>
-    <details><summary>How complete is the approval list?</summary><p>Every result says what it covered. That is the most-used spenders for every token you hold, every approval you signed in the last few hours, and every approval on the chain since our own index started. Each allowance is then re-read on-chain, so a revoked one never shows.</p></details>
-    <details><summary>What do you store?</summary><p>Results stay on the server for up to a day, so repeat scans are instant and a result can still be shown while the chain is unreachable. They are keyed by address and never paired with who asked. We count events per day (scans, shares) with no IP address, cookie or ID. Your history lives only in this browser. If you turn on Watch, we keep the watched wallet address and this browser’s push address, nothing else, and delete both when you stop watching.</p></details>
+    <details><summary>How complete is the approval list?</summary><p>Every result says what it covered. That is the most-used spenders for every token you hold, every approval you signed in about the last hour, every approval on the chain since our own index started, and your full approval history from Blockscout’s API when it answers in time. Each allowance is then re-read on-chain, so a revoked one never shows.</p></details>
+    <details><summary>What do you store?</summary><p>A result is served from cache for 60 seconds; the last one per address is kept up to a day as a fallback while the chain is unreachable. Results are keyed by address and never paired with who asked, and the web server keeps no access log. To read a wallet we call other services: the scanned address goes to Blockscout’s API for its approval history, spender contracts go to Sourcify and an Ethereum RPC (publicnode) to check their source, token addresses go to GeckoTerminal for prices, and stock-token logos load from Robinhood’s CDN. We count events per day (scans, shares) with no IP address, cookie or ID. Your history lives only in this browser. If you turn on Watch, we keep the watched wallet address, this browser’s push address, the last reading of that wallet and up to 7 days of notification texts. Stopping deletes your push address; the reading stays only while another browser watches the same wallet.</p></details>
     <details><summary>Is it free?</summary><p>Scanning is free and needs no account. Alerts and full reports will be paid per use in USDG. There is no token.</p></details>
   </section>
 
@@ -159,9 +159,9 @@
 </main>
 
 <footer class="foot">
-  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Scanning is read-only and needs no wallet. A signature is asked for only when you press Revoke. Never asks for a seed phrase or private key. Not financial advice. Stock tokens are not available to US persons.</p>
-  <p class="foot-links"><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><a href="https://github.com/qbitmapxyz/qbitmap" rel="noopener">Source</a><span id="count-line"></span></p>
+  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Scanning is read-only and needs no wallet. A signature is asked for only when you press Revoke. Never asks for a seed phrase or private key. Qbitmap has no token; anyone selling one is not us. Not financial advice. Stock tokens are not available to US persons.</p>
+  <p class="foot-links"><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><a href="https://github.com/qbitmapxyz/qbitmap" rel="noopener">Source</a><span id="build-line"></span><span id="count-line"></span></p>
 </footer>
-<script type="module" src="/js/app.js?v=96"></script>
+<script type="module" src="/js/app.js?v=98"></script>
 </body>
 </html>
