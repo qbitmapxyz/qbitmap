@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=96">
+<link rel="stylesheet" href="/css/site.css?v=97">
 </head>
 <body>
 <a class="skip" href="#addr">Skip to the scanner</a>
@@ -149,7 +149,7 @@
     <details><summary>Does grade A mean my wallet is safe?</summary><p>It means the four factors we measure are low. It says nothing about phishing, malware on your device or tokens on other chains. Read it as “nothing obvious to fix here”, not as a guarantee.</p></details>
     <details><summary>How complete is the approval list?</summary><p>Every result says what it covered. That is the most-used spenders for every token you hold, every approval you signed in about the last hour, every approval on the chain since our own index started, and your full approval history from Blockscout’s API when it answers in time. Each allowance is then re-read on-chain, so a revoked one never shows.</p></details>
     <details><summary>What do you store?</summary><p>A result is served from cache for 60 seconds; the last one per address is kept up to a day as a fallback while the chain is unreachable. Results are keyed by address and never paired with who asked, and the web server keeps no access log. To read a wallet we call other services: the scanned address goes to Blockscout’s API for its approval history, spender contracts go to Sourcify and an Ethereum RPC (publicnode) to check their source, token addresses go to GeckoTerminal for prices, and stock-token logos load from Robinhood’s CDN. We count events per day (scans, shares) with no IP address, cookie or ID. Your history lives only in this browser. If you turn on Watch, we keep the watched wallet address, this browser’s push address, the last reading of that wallet and up to 7 days of notification texts. Stopping deletes your push address; the reading stays only while another browser watches the same wallet.</p></details>
-    <details><summary>Is it free?</summary><p>Scanning is free and needs no account. Alerts and full reports will be paid per use in USDG. There is no token.</p></details>
+    <details><summary>Is it free?</summary><p>Scanning is free and needs no account. Alerts and full reports will be paid per use in USDG. The token is $QBIT on Robinhood Chain (contract 0xb9bfc37046f6a75cbebec15d584d17221ddbcadc); the scanner does not need it and stays free. Not financial advice.</p></details>
   </section>
 
   <section class="final" aria-labelledby="final-h">
@@ -159,7 +159,7 @@
 </main>
 
 <footer class="foot">
-  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Scanning is read-only and needs no wallet. A signature is asked for only when you press Revoke. Never asks for a seed phrase or private key. Qbitmap has no token; anyone selling one is not us. Not financial advice. Stock tokens are not available to US persons.</p>
+  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Scanning is read-only and needs no wallet. A signature is asked for only when you press Revoke. Never asks for a seed phrase or private key. The only Qbitmap token is <a href="https://robinhoodchain.blockscout.com/token/0xb9bfc37046f6a75cbebec15d584d17221ddbcadc" rel="noopener">$QBIT</a> (<span class="ca">0xb9bfc37046f6a75cbebec15d584d17221ddbcadc</span>); any other is not us. Not financial advice. Not financial advice. Stock tokens are not available to US persons.</p>
   <p class="foot-links"><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><a href="https://github.com/qbitmapxyz/qbitmap" rel="noopener">Source</a><a href="https://www.npmjs.com/package/qbitmap" rel="noopener">npm</a><a href="https://x.com/qbitmap" rel="noopener">X</a><span id="build-line"></span><span id="count-line"></span></p>
 </footer>
 <script type="module" src="/js/app.js?v=106"></script>

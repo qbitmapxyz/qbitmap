@@ -32,9 +32,15 @@ Nothing here asks to be trusted.
 - **No third parties in the page.** The browser talks only to qbitmap.xyz. No analytics script, no ad pixel; visits are counted on our server without names, IPs or addresses.
 - **The repository is new.** Qbitmap was started on 15 December 2026 and built in public; the commit history is short because the project is short.
 
-## No token
+## Token
 
-Qbitmap has no token, no airdrop and no presale. Anyone selling a Qbitmap token is not us. The only official places are qbitmap.xyz and github.com/qbitmapxyz.
+The Qbitmap token is **$QBIT** on Robinhood Chain, launched on Pons (bonding curve, then Uniswap v4; 2% creator royalty on the curve).
+
+- Contract: `0xb9bfc37046f6a75cbebec15d584d17221ddbcadc` ([explorer](https://robinhoodchain.blockscout.com/token/0xb9bfc37046f6a75cbebec15d584d17221ddbcadc))
+- No airdrop, no presale, no promise of price or returns. The scanner does not need the token and stays free.
+- Any other "Qbitmap" token is not us. The only official places are qbitmap.xyz, x.com/qbitmap and github.com/qbitmapxyz.
+
+Not financial advice.
 
 ## Run it locally
 

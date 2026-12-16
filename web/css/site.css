@@ -1061,3 +1061,4 @@ ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric:
 .fix[data-now] .fix-h, .lede .fix-h[data-now], .hero .fix-h[data-now] { color: var(--text); }
 .auth .sub .rv-row + .ck-row, .auth .sub .ck-row + .ev { margin-inline-start: var(--s3); }
 @media (max-width: 760px) { .auth .sub .found { display: block; block-size: 0; overflow: hidden; } }
+.foot .ca, footer .ca { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }

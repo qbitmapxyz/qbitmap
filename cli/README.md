@@ -64,7 +64,7 @@ client; cached results (60 seconds) do not count. Please credit "Qbitmap" with a
 you show the data.
 
 A grade is a measurement of exposure, not a promise of safety. No quantum computer that can
-break ECDSA exists today. Qbitmap has no token; anyone selling one is not us. Not financial
+break ECDSA exists today. The only Qbitmap token is $QBIT (0xb9bfc37046f6a75cbebec15d584d17221ddbcadc); any other is not us. Not financial
 advice. Built on Robinhood Chain; not affiliated with Robinhood.
 
 Source: [github.com/qbitmapxyz/qbitmap](https://github.com/qbitmapxyz/qbitmap) · MIT
