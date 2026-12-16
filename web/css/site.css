@@ -996,3 +996,32 @@ ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric:
 @media (prefers-reduced-motion: reduce) {
   .moveout:not([hidden]) > *, main details[open] > :not(summary) { animation: fade 200ms ease both; }
 }
+/* pixel pictograms (12-grid, same one-bit language as the sphere): solid = works today, dithered = in development */
+.next-grid .picto { display: block; inline-size: 48px; block-size: 48px; margin-bottom: var(--s3); fill: var(--text); }
+.next-grid .picto[data-state='dev'] { fill: var(--text-3); }
+.next-grid > div { border-top: 1px solid var(--rule); padding-top: var(--s4); }
+/* board loading: dithered rows the size of the real list, instead of a lone sentence */
+.skel { display: grid; gap: 18px; max-width: 1180px; margin-bottom: var(--s3); }
+.skel span { display: block; block-size: 10px; background: repeating-conic-gradient(var(--text-3) 0 25%, transparent 0 50%) 0 0 / 4px 4px; opacity: .5; }
+.skel span:nth-child(1) { inline-size: 72%; } .skel span:nth-child(2) { inline-size: 54%; } .skel span:nth-child(3) { inline-size: 63%; } .skel span:nth-child(4) { inline-size: 41%; }
+@media (prefers-reduced-motion: no-preference) { .skel span { animation: breathe 1.6s var(--ease) infinite alternate; } .skel span:nth-child(even) { animation-delay: .4s; } }
+.share .act .g.ag { inline-size: 12px; block-size: 12px; fill: currentColor; vertical-align: -1px; margin-inline-end: 8px; }
+.share .act[data-watch][aria-pressed='true'] .g.ag { fill: var(--accent); }
+/* round: luxury + marks + phone (independent review, audit3) */
+.icon-btn .g.ag { inline-size: 14px; block-size: 14px; fill: currentColor; }
+.fx dd b { font: italic 400 1.375rem/1 var(--display); letter-spacing: -0.01em; }
+.q-claim { font-weight: 400; color: var(--text-3); }
+/* pixel chevrons read at 1.5x: 9 x 15 instead of 6 x 10 */
+.pc summary::before, .grp-why summary::before, .lg-fold summary::before, .prov summary::before, .words summary::before, .fix-how summary::before { scale: 1.5; transform-origin: 3px 5px; }
+.faq summary::after { scale: 1.5; }
+@media (max-width: 760px) {
+  /* Revoke gets its own 44px line on the same left edge, instead of stretching the sentence it sat in */
+  .auth .rv-row { display: flex; inline-size: max-content; margin-inline-start: 0; min-height: 40px; }
+  .result h3.sec, .r-lower h3.sec, .holdings-h { margin-top: var(--s5); }
+}
+@media (max-width: 760px) {
+  /* links inside a sentence keep a tall tap area without stretching the line they sit in */
+  .auth .what .ev { display: inline; min-height: 0; padding: 10px 2px; margin-inline-start: 2px; }
+  .ck-row { margin-inline-start: 0; }
+  .ck-row + .ev, .ck-row ~ .ev { margin-inline-start: var(--s3); }
+}

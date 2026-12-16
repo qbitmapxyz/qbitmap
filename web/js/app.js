@@ -107,6 +107,12 @@ function diffLine(prev, r) {
 const px = (rows) => `<svg class="g" viewBox="0 0 8 8" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">${rows.flatMap((row, y) => [...row].map((c, x) => (c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : ''))).join('')}</svg>`;
 // one mark for every row, in the sphere's own language: density = how easily someone else could move the money.
 // solid rose = can take it today · checker = rests on one key or on code staying correct · open = fixed, or only you
+const ACT_G = {
+  share: px(['...##...', '..####..', '.######.', '...##...', '...##...', '#..##..#', '#......#', '########']).replace('class="g"', 'class="g ag"'),
+  save: px(['...##...', '...##...', '...##...', '.######.', '..####..', '#..##..#', '#......#', '########']).replace('class="g"', 'class="g ag"'),
+  copy: px(['#####...', '#...#...', '#..#####', '#..#...#', '####...#', '...#...#', '...#####', '........']).replace('class="g"', 'class="g ag"'),
+  watch: px(['...##...', '..####..', '.######.', '.######.', '.######.', '########', '........', '...##...']).replace('class="g"', 'class="g ag"'),
+};
 const SW = {
   hot: '<svg class="g sw" data-sw="hot" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/></svg>',
   mid: `<svg class="g sw" data-sw="mid" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">${[0, 2, 4, 6].flatMap((y) => [0, 2, 4, 6].filter((x) => (x + y) % 4 === 0).map((x) => `<rect x="${x}" y="${y}" width="2" height="2"/>`)).join('')}</svg>`,
@@ -207,7 +213,7 @@ function render(r, prev, { revoked = false } = {}) {
       <p class="grade" aria-label="Grade ${esc(r.grade ?? 'none')}" data-grade="${esc(r.grade ?? '')}">${esc(r.grade ?? '–')}</p>
       <div class="r-head">
         <h2 class="verdict" id="verdict">${esc(verdict(r))}</h2>
-        <p class="addr"><bdi>${esc(short(r.address))}</bdi> <button type="button" class="icon-btn" data-copy="${esc(r.address)}" aria-label="Copy address"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5V2.5h8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button> · <a class="ev" href="${EXPLORER}/address/${esc(r.address)}" target="_blank" rel="noopener">Explorer</a></p>
+        <p class="addr"><bdi>${esc(short(r.address))}</bdi> <button type="button" class="icon-btn" data-copy="${esc(r.address)}" aria-label="Copy address">${ACT_G.copy}</button> · <a class="ev" href="${EXPLORER}/address/${esc(r.address)}" target="_blank" rel="noopener">Explorer</a></p>
         ${prev && revoked ? `<p class="since" data-good>${esc(diffLine(prev, r).replace(/^Since you checked on .*?[AP]M:/, 'Revoked. After your revoke:').replace(/^Nothing changed since you checked on .*$/, `Re-read at ${new Date(r.checkedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}: the allowance still reads on chain. Check the transaction was sent from ${short(r.address)}, then scan again.`))}</p>` : prev && Date.now() - prev.at > 600000 ? `<p class="since">${esc(diffLine(prev, r))}</p>` : ''}
         ${trailRow(r.address, 2)}
         ${r.grade != null && deep && deep.status !== 'done' && deep.status !== 'none' ? `<p class="prov">Provisional grade: older history is still being read. It can only add approvals, so this grade can stay or drop, never improve.</p>` : r.grade != null && cov.mode === 'partial' ? `<details class="prov"><summary>Provisional grade</summary><p>Approvals counted: the 40 most-used spenders, plus every approval our index has seen since ${esc((cov.layers.find((l) => l.id === 'follower')?.text.match(/since (\S+)/) || [, 'today'])[1])}. An older approval to a rarely used spender could be missing, so this grade can only stay or get worse, never improve.</p></details>` : ''}
@@ -229,9 +235,9 @@ function render(r, prev, { revoked = false } = {}) {
     <ul class="cov">${cov.layers.map((l) => `<li ${l.ok ? '' : 'data-off'} data-layer="${esc(l.id)}">${esc(l.text)}</li>`).join('')}</ul>
     ${r.pending?.length ? `<p class="deep">A few readings (${esc(r.pending.join(', '))}) are still arriving; this page updates itself.</p>` : deep && deep.status !== 'done' && deep.status !== 'none' ? `<p class="deep" id="deep-line" data-addr="${esc(r.address)}">Older approvals: reading the wallet’s full history (${deep.status === 'queued' ? 'queued' : Math.round((deep.progress || 0) * 100) + '%'}). Anything found appears here.</p>` : ''}
     <div class="share">
-      <button type="button" class="act" data-share>Share</button>
-      <a class="act" href="/og/${esc(r.address.toLowerCase())}.png" download="qbitmap-${esc(short(r.address).replace('…', '-'))}.png" data-card>Save card</a>
-      <button type="button" class="act" data-watch aria-pressed="${watching}">${watching ? 'Stop watching' : 'Watch'}</button>
+      <button type="button" class="act" data-share>${ACT_G.share}Share</button>
+      <a class="act" href="/og/${esc(r.address.toLowerCase())}.png" download="qbitmap-${esc(short(r.address).replace('…', '-'))}.png" data-card>${ACT_G.save}Save card</a>
+      <button type="button" class="act" data-watch aria-pressed="${watching}">${ACT_G.watch}<span class="lbl">${watching ? 'Stop watching' : 'Watch'}</span></button>
     </div>
     <p class="meta watch-note">Watch sends this browser a notification when the wallet gets a new, larger or unlimited approval, or a new delegate, or when a contract it approved swaps its code, is upgraded or changes owner. We check about every 10 minutes. We keep the wallet address and this browser’s push address, nothing else; stopping deletes both. On another device, open <a href="/r/${esc(r.address.toLowerCase())}">this result’s link</a>.</p>
     <p class="meta">Read from Robinhood Chain on ${new Date(r.checkedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. Prices: ${esc((r.sources?.prices || []).join(', '))}. Spender names: Sourcify.</p>
@@ -412,15 +418,15 @@ out.addEventListener('click', async (e) => {
     const text = current.grade ? `My Robinhood Chain wallet scored ${current.grade}. ${current.headline.movableUsd > 0 ? usd(current.headline.movableUsd) + ' of it can be moved by someone else today.' : 'No one else can move it today.'}` : 'See who can move the money in a Robinhood Chain wallet.';
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: 'Qbitmap', text, url }).catch(() => {}); return; }
     await navigator.clipboard?.writeText(url).catch(() => {});
-    share.textContent = 'Link copied'; share.dataset.done = '1';
-    setTimeout(() => { share.textContent = 'Share'; delete share.dataset.done; }, 1600);
+    share.innerHTML = ACT_G.share + 'Link copied'; share.dataset.done = '1';
+    setTimeout(() => { share.innerHTML = ACT_G.share + 'Share'; delete share.dataset.done; }, 1600);
     return;
   }
   const w = e.target.closest('[data-watch]');
   if (w && current) {
     const a = current.address.toLowerCase(), on = !mem.watch.includes(a);
     mem.watch = on ? [a, ...mem.watch].slice(0, 5) : mem.watch.filter((x) => x !== a); save(mem);
-    w.setAttribute('aria-pressed', String(on)); w.textContent = on ? 'Stop watching' : 'Watch';
+    w.setAttribute('aria-pressed', String(on)); const wl = w.querySelector('.lbl'); if (wl) wl.textContent = on ? 'Stop watching' : 'Watch'; else w.textContent = on ? 'Stop watching' : 'Watch';
     // say what watching will do, right where the click happened
     const note = w.closest('#result')?.querySelector('.watch-note'); if (note) { note.dataset.flash = on ? '1' : ''; const lead = note.querySelector('.watch-lead') || note.insertAdjacentElement('afterbegin', Object.assign(document.createElement('b'), { className: 'watch-lead' })); lead.textContent = on ? `Saved ${short(a)} in this browser. Your next visit opens with what changed. ` : 'Stopped watching. '; }
     if (on) track('alert_subscribe');
