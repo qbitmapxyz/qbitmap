@@ -281,8 +281,10 @@ async function run(addr, { from = 'form', quiet = false, fresh = false } = {}) {
     current = r;
     field.setLoading(false); field.show(r, { settled: from === 'revoke' });
     const keepView = quiet && out.dataset.view === 'break';
+    const keepPlan = quiet && out.querySelector('[data-moveout][aria-expanded="true"]');
     remember(r); render(r, prev, { revoked: from === 'revoke' });
     if (keepView) out.querySelector('[data-lens="break"]')?.click();
+    if (keepPlan) { const mb = out.querySelector('[data-moveout]'); if (mb) openMoveOut(mb); }
     status.dataset.state = 'done'; status.removeAttribute('aria-busy');
     answer(r);
     status.innerHTML = r.grade ? `<span class="fgr ${h0(r) > 0 ? 'hot' : ''}">${usd(h0(r))}</span> movable by others today${r.coverage?.deep && !['done', 'none'].includes(r.coverage.deep.status) ? ' · provisional grade' : ''}<span class="sep"> · </span><button type="button" class="link see" data-see>See the result</button>` : `${esc(verdict(r))} <button type="button" class="link" data-see>Details</button>`;
@@ -351,7 +353,9 @@ function planHTML(p) {
     ${big.length ? `<li><b>${esc(s.tokens.title)}.</b> ${esc(s.tokens.text)}<ul class="hold mo-list">${shown.map(row).join('')}</ul>${rest.length ? `<details class="words"><summary>${rest.length} smaller token${rest.length > 1 ? 's' : ''}, ${usd(rest.reduce((a, t) => a + (t.usd || 0), 0))} in all</summary><ul class="hold mo-list">${rest.map(row).join('')}</ul></details>` : ''}${dust ? `<p class="note">${dust} more cost${dust > 1 ? '' : 's'} more in gas than ${dust > 1 ? 'they are' : 'it is'} worth; left out.</p>` : ''}</li>` : ''}
     ${p.eth ? `<li><b>${esc(s.eth.title)}.</b> Keep about ${esc(ethAmt(p.eth.keepEth))} ETH here for the gas above (twice the estimate, in case gas rises), then send ${p.eth.sendEth ? `about ${esc(ethAmt(p.eth.sendEth))} ETH` : 'nothing: the ETH here is about what the transfers cost'}.</li>` : ''}
     <li><b>${esc(s.check.title)}.</b> ${esc(s.check.text)} <button type="button" class="link" data-mo-check>Scan the new address</button></li>
+    ${s.vault ? `<li><b>${esc(s.vault.title)}.</b> ${esc(s.vault.text)}</li>` : ''}
   </ol>
+  ${p.when ? `<h3 class="mo-h">${esc(p.when.title)}</h3><p class="mo-when">${esc(p.when.text)}</p><ul class="mo-warn mo-trig">${p.when.triggers.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
   ${p.warnings.length ? `<ul class="mo-warn">${p.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
   <p class="meta">${esc(p.note)} Gas: ${esc(p.sources.gas)}.</p>
   <p><button type="button" class="act" data-mo-copy>Copy the plan</button></p>`;
@@ -364,6 +368,7 @@ function planText(p) {
     if (s.id === 'tokens') p.tokens.forEach((t) => L.push(`   - ${t.symbol} ${qty(t.amount)}${t.usd != null ? ` (${usd(t.usd)})` : ''}`));
     if (s.id === 'eth' && p.eth) L.push(`   Keep about ${ethAmt(p.eth.keepEth)} ETH for gas, send ${ethAmt(p.eth.sendEth)} ETH.`);
   });
+  if (p.when) L.push('', `${p.when.title}: ${p.when.text}`, ...p.when.triggers.map((t) => `   - ${t}`));
   if (p.warnings.length) L.push('', ...p.warnings.map((w) => `! ${w}`));
   L.push('', p.note, `${location.origin}/r/${p.address.toLowerCase()}`);
   return L.join('\n');

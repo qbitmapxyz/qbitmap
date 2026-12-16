@@ -221,7 +221,10 @@ test('move-out plan: largest first, ETH last with a gas reserve, dust left out, 
   assert.ok(Math.abs(p.eth.keepEth - 2 * fee) < 1e-15);
   assert.ok(Math.abs(p.eth.sendEth - (0.01 - 2 * fee)) < 1e-12);
   assert.ok(p.warnings.some((w) => /7702/.test(w)) && p.warnings.some((w) => /Approvals stay/.test(w)));
-  assert.equal(p.steps.at(-1).id, 'check');
+  assert.deepEqual(p.steps.map((x) => x.id), ['fresh', 'test', 'tokens', 'eth', 'check', 'vault']);
+  assert.match(p.steps[0].text, /same recovery phrase is enough/);
+  assert.match(p.steps.at(-1).text, /first outgoing transaction reveals its key/);
+  assert.equal(p.when.triggers.length, 3);
   assert.match(p.note, /never moves funds/);
 });
 
