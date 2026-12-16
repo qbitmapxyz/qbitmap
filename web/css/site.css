@@ -3,7 +3,7 @@
 
 /* tokens: DESIGN.md. Components use only the semantic names. */
 :root {
-  --bg: #000; --text: #f4f4f1; --text-2: #a8a8a1; --text-3: #7a7a74; --control-line: #5f5f5a; --rule: #262624; --surface: #0c0c0b; --accent: #ff5c8a;
+  --bg: #000; --text: #f4f4f1; --text-2: #a8a8a1; --text-3: #8c8c86; --control-line: #5f5f5a; --rule: #262624; --surface: #0c0c0b; --accent: #ff5c8a;
   --display: Bodoni, 'Bodoni 72', Didot, 'Bodoni MT', serif; --body: Hanken, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1); --ease: cubic-bezier(.25, .1, .25, 1);
   --t1: 120ms; --t2: 240ms; --t3: 480ms; --t4: 900ms;
@@ -147,8 +147,8 @@ main > .back { padding-block: var(--s6); }
 .qty { color: var(--text-2); }
 .cov { list-style: none; padding: 0; margin: 0; color: var(--text-2); font-size: .9375rem; max-width: 80ch; }
 .cov li { padding-inline-start: 22px; position: relative; margin-bottom: var(--s1); }
-.cov li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .55em; inline-size: 8px; block-size: 8px; background: var(--text); }
-.cov li[data-off]::before { background: none; border: 1px solid var(--text-3); }
+.cov li::before { content: ''; position: absolute; inset-inline-start: 0; top: .78em; inline-size: 12px; block-size: 1px; background: var(--text-2); }
+.cov li[data-off]::before { background: var(--text-3); inline-size: 6px; }
 .deep { color: var(--text); font-size: .9375rem; margin: var(--s3) 0 0; font-variant-numeric: tabular-nums; }
 .share { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; margin-top: var(--s5); }
 
@@ -161,7 +161,7 @@ main > .back { padding-block: var(--s6); }
 .now-list a { display: inline-block; padding: 4px 0; font-size: .8125rem; color: var(--text-3); }
 .now-list li[data-us] b { color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
-  .now-list li { opacity: 0; transform: translateY(8px); transition: opacity var(--t3) var(--ease-out), transform var(--t3) var(--ease-out); }
+  .js .now-list li { opacity: 0; transform: translateY(8px); transition: opacity var(--t3) var(--ease-out), transform var(--t3) var(--ease-out); }
   .now-list.in li { opacity: 1; transform: none; }
   .now-list.in li:nth-child(2) { transition-delay: 70ms; } .now-list.in li:nth-child(3) { transition-delay: 130ms; }
   .now-list.in li:nth-child(4) { transition-delay: 180ms; } .now-list.in li:nth-child(5) { transition-delay: 220ms; } .now-list.in li:nth-child(6) { transition-delay: 250ms; }
@@ -912,10 +912,22 @@ details[open] > summary::before { transform: rotate(90deg); }
 .words dd { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--text-2); }
 
 /* particle vortex in "Why keys are moving" */
-.now-vortex { position: relative; height: clamp(300px, 56svh, 600px); margin: 0 calc(var(--margin) * -1) var(--s5); background: var(--bg); cursor: crosshair; touch-action: pan-y; opacity: 0; transition: opacity var(--t4) var(--ease-out); }
+.now-vortex { position: relative; height: clamp(320px, 54svh, 520px); margin: 0 calc(var(--margin) * -1) var(--s5); background: var(--bg); cursor: crosshair; touch-action: pan-y; opacity: 0; transition: opacity var(--t4) var(--ease-out); }
 .now-vortex.on { opacity: 1; }
-.now-vortex canvas { display: block; width: 100%; height: 100%; }
-.now-vortex::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--bg), transparent 14%, transparent 86%, var(--bg)); }
+.now-vortex canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
 @media (min-width: 900px) { .now > .now-vortex { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .now-vortex { transition: none; } }
-@media (max-width: 760px) { .now-vortex { height: clamp(260px, 78vw, 340px); margin-bottom: var(--s4); } }
+@media (max-width: 760px) { .now-vortex { height: clamp(220px, 64vw, 290px); margin-bottom: var(--s4); } }
+
+/* audit 2026-12-16 */
+h1.words { padding-bottom: .3em; }
+.scan:focus-within { box-shadow: inset 0 -1px 0 var(--text); }
+@media (max-width: 760px) {
+  .rv-row, .ck-row, .result .ev, .ck-who .ev, .icon-btn, .top nav a, .foot-links a, .result .link, .back .link { display: inline-flex; align-items: center; min-height: 44px; }
+  .icon-btn { min-width: 44px; justify-content: center; }
+  details > summary { padding-block: 10px; }
+  .step.past h3, .step.past p { color: var(--text-2); }
+  .step h3 { color: var(--text); }
+  .result h3.sec { margin-top: var(--s6); }
+}

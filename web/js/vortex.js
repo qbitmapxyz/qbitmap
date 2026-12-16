@@ -9,7 +9,7 @@ export function createVortex(canvas, { reduced = false } = {}) {
   if (!ctx) return { destroy() {} };
   const small = matchMedia('(max-width: 760px)').matches;
   const N = small ? 6000 : 14000;
-  const ROSE = 0.05;
+  const ROSE = 0.025;
   const R_OUT = 1.9, R_IN = 0.16, TOP = 1.25;
 
   // per particle: r, angle, height, mode (0 disk, 1 rise, 2 jet), jet t, lane, speed, rose
@@ -47,11 +47,12 @@ export function createVortex(canvas, { reduced = false } = {}) {
     }
   }
 
-  let W = 0, H = 0, img, buf, accI, accR, dpr = 1;
+  let W = 0, H = 0, img, buf, accI, accR;
+  const CELL = 2;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.25);
     const b = canvas.getBoundingClientRect();
-    const w = Math.max(1, Math.round(b.width * dpr)), h = Math.max(1, Math.round(b.height * dpr));
+    const w = Math.max(1, Math.round(b.width / CELL)), h = Math.max(1, Math.round(b.height / CELL));
     if (w === W && h === H) return;
     W = w; H = h; canvas.width = W; canvas.height = H;
     img = ctx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
@@ -60,7 +61,7 @@ export function createVortex(canvas, { reduced = false } = {}) {
 
   // camera: disk seen from about 26° above, slow drift, eased toward the pointer
   let yaw = 0.4, oYaw = 0, tYaw = 0, oEl = 0, tEl = 0, boost = 0;
-  const EL = 0.46, DECAY = 0.92;
+  const EL = 0.46, DECAY = 0.93;
   function frame(ms) {
     size();
     const dt = Math.min(0.05, ms / 1000) * (1 + boost * 2.5);
@@ -68,7 +69,7 @@ export function createVortex(canvas, { reduced = false } = {}) {
     oYaw += (tYaw - oYaw) * 0.05; oEl += (tEl - oEl) * 0.05;
     yaw += ms * 0.00002;
     const el = EL + oEl, ce = Math.cos(el), se = Math.sin(el);
-    const scale = Math.min(W * 0.245, H * 0.5), cx0 = W * 0.5, cy0 = H * 0.66;
+    const scale = Math.min(W * 0.26, H * 0.47), cx0 = W * 0.5, cy0 = H * 0.68;
     const len = W * H;
     for (let j = 0; j < len; j++) { accI[j] *= DECAY; accR[j] *= DECAY; }
     const cy = Math.cos(yaw + oYaw), sy = Math.sin(yaw + oYaw);
@@ -78,8 +79,8 @@ export function createVortex(canvas, { reduced = false } = {}) {
       if (mode[k] === 2) {
         // jet: leaves the funnel top and arcs up and to the left, fanning out
         const t = jt[k];
-        x = -0.22 - R_IN * 2.4 - t * 0.95 + lane[k] * 0.06 * t; y = 0.08 * lane[k] * t; h = TOP * 0.97 + t * 0.26 - t * t * 0.16;
-        bright = 0.75 * (1 - t) * (1 - t);
+        x = -0.22 - R_IN * 3.5 - t * 0.95 + lane[k] * 0.05 * t; y = 0.08 * lane[k] * t; h = TOP + t * 0.26 - t * t * 0.16;
+        bright = 0.38 * (1 - t);
         // the jet is fixed to the view, not to the spinning disk
         const sx = cx0 + x * scale, syy = cy0 - h * ce * scale - y * se * scale;
         plot(sx, syy, bright, hot[k]);
@@ -91,22 +92,23 @@ export function createVortex(canvas, { reduced = false } = {}) {
       if (mode[k] === 1) { const u = h / TOP; rx -= 0.22 * u * u; }
       // brighter on the inner disk and on the near side
       bright = (0.35 + 0.65 * Math.min(1, 0.55 / r[k])) * (0.7 + 0.3 * (ry / (r[k] + 0.001)));
-      if (mode[k] === 1) bright = 0.85 - 0.45 * (h / TOP);
+      if (mode[k] === 1) bright = 0.75;
       plot(cx0 + rx * scale, cy0 - (h * ce - ry * se) * scale, bright, hot[k]);
     }
-    for (let j = 0; j < len; j++) {
-      const a = accI[j] > 1 ? 1 : accI[j], q = accR[j] > 1 ? 1 : accR[j];
-      // ink #f4f4f1 plus rose #ff5c8a over black
-      let R = 244 * a + 255 * q, G = 244 * a + 92 * q, B = 241 * a + 138 * q;
-      if (R > 255) R = 255; if (G > 255) G = 255; if (B > 255) B = 255;
-      buf[j] = 0xff000000 | (B << 16) | (G << 8) | R;
+    for (let y = 0, j = 0; y < H; y++) {
+      const row = (y & 3) * 4;
+      for (let x = 0; x < W; x++, j++) {
+        const t = BAYER[row + (x & 3)];
+        // rose #ff5c8a where a rose point sits, else ink #f4f4f1, else black
+        buf[j] = accR[j] > t ? 0xff8a5cff : accI[j] > t ? 0xfff1f4f4 : 0xff000000;
+      }
     }
     ctx.putImageData(img, 0, 0);
   }
   function plot(sx, sy, bright, isHot) {
     const px = sx | 0, py = sy | 0;
     if (px < 0 || py < 0 || px >= W || py >= H) return;
-    if (isHot) accR[py * W + px] += 0.8 * bright; else accI[py * W + px] += 0.42 * bright;
+    if (isHot) accR[py * W + px] += 0.3 * bright; else accI[py * W + px] += 0.085 * bright;
   }
 
   let raf = 0, last = 0, running = false;

@@ -42,7 +42,7 @@ export function createField(canvas, { reduced = false, labels = true, interactiv
     buf.width = bw; buf.height = bh;
     img = bctx.createImageData(bw, bh); px32 = new Uint32Array(img.data.buffer);
     if (layout === 'center') { cx = 0.5 * bw; cy = 0.5 * bh; R = Math.min(bw, bh) * 0.36; }
-    else { cx = (mobile ? 0.56 : 0.68) * bw; cy = (mobile ? 0.17 : 0.46) * bh; R = Math.min(mobile ? bw * 0.26 : bw * 0.17, bh * (mobile ? 0.105 : 0.34)); }
+    else { cx = (mobile ? 0.5 : 0.68) * bw; cy = (mobile ? 0.17 : 0.46) * bh; R = Math.min(mobile ? bw * 0.26 : bw * 0.17, bh * (mobile ? 0.105 : 0.34)); }
     // narrow hero: the sphere fills the band between the header (≈72 px) and the copy, never touching the headline
     if (layout === 'hero' && mobile && Number.isFinite(clipY) && clipY > 160) { const top = 92 / C, bot = clipY / C; cy = (top + bot) / 2; R = Math.min(bw * 0.31, (bot - top) * 0.44); }
     dust = Array.from({ length: mobile ? 0 : Math.round(bw * bh * 0.0016) }, () => ({ i: (bw * (0.45 + Math.random() * 0.55)) | 0, j: (Math.random() * bh) | 0, k: Math.random() }));

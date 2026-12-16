@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=73">
+<link rel="stylesheet" href="/css/site.css?v=78">
 <link rel="stylesheet" href="/css/doc.css?v=1">
 </head>
 <body class="doc">
@@ -28,9 +28,9 @@
   <p class="lead">Free, no key, JSON over HTTPS. Rate limited to a burst of 20 new scans, then one every two seconds per client; a cached result does not count. Please credit “Qbitmap” with a link when you show the data.</p>
 
   <h2>Scan a wallet</h2>
-  <pre><code>GET /api/v1/scan/{address}</code></pre>
+  <pre tabindex="0"><code>GET /api/v1/scan/{address}</code></pre>
   <p>Returns the grade, score and factors, the account’s key state and EIP-7702 delegate, priced holdings, every live approval with what it puts at risk and who controls the spender, ordered fixes, and a <code>coverage</code> block that says which layers answered. Results are cached for a minute.</p>
-  <pre><code>{
+  <pre tabindex="0"><code>{
   "address": "0x2848…0d74", "grade": "C", "score": 56,
   "headline": { "exposedPct": 100, "exposedUsd": 71.45, "movablePct": 26.3, "movableUsd": 18.79 },
   "key": { "nonce": 41, "exposed": true, "delegate": { "address": "0x…", "name": "SemiModularAccount7702", "verified": false } },
@@ -42,19 +42,19 @@
   <p>Errors: <code>400</code> not an address · <code>429</code> too many scans (see <code>retry-after</code>) · <code>503</code> the chain did not answer and we have no earlier result. When the chain is down but we scanned the address in the last 24 hours, you get that result with <code>"stale": true</code> and <code>"staleMinutes"</code>.</p>
 
   <h2>Full-history progress</h2>
-  <pre><code>GET /api/v1/deep/{address}</code></pre>
+  <pre tabindex="0"><code>GET /api/v1/deep/{address}</code></pre>
   <p><code>{ "status": "queued" | "running" | "done" | "none", "progress": 0.42, "events": 11 }</code></p>
 
   <h2>Protocol board and quantum claims</h2>
-  <pre><code>GET /api/v1/board</code></pre>
+  <pre tabindex="0"><code>GET /api/v1/board</code></pre>
   <p>Protocols by TVL with each core contract’s upgrade path, owner, verification and signature entry points, plus the quantum-claims check. Rebuilt every six hours; <code>builtAt</code> says when.</p>
 
   <h2>Share image and page</h2>
-  <pre><code>GET /og/{address}.png     1200 × 630 card for a result
+  <pre tabindex="0"><code>GET /og/{address}.png     1200 × 630 card for a result
 GET /r/{address}          the result page, with per-result preview tags</code></pre>
 
   <h2>Status</h2>
-  <pre><code>GET /health</code></pre>
+  <pre tabindex="0"><code>GET /health</code></pre>
   <p>Uptime, scan latency (p50, p95), upstream warm-up status and recent errors. It never lists addresses.</p>
   <p class="meta">Built on Robinhood Chain. Not affiliated with Robinhood.</p>
 </main>

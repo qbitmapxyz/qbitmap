@@ -1,5 +1,6 @@
-import { createField } from './field.js?v=47';
+import { createField } from './field.js?v=48';
 
+document.documentElement.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -180,7 +181,7 @@ function render(r, prev, { revoked = false } = {}) {
     const ctlPts = r.factors?.find((f) => f.key === 'control')?.points;
     rows.push(`<li ${d.verified === false ? 'data-risky' : ''}><div class="who">${d.verified === false ? SW.hot : SW.mid}${((h) => h.includes('<span class="raw">') ? h.replace('<span class="raw">', ' <span class="kind">EIP-7702 delegate</span><span class="raw">') : h + ' <span class="kind">EIP-7702 delegate</span>')(friendly(d.name, d.address))}</div><div class="what">Runs code with this account’s full authority. ${d.verified === true ? 'Source verified.' : d.verified === false ? 'Source not verified anywhere we can check.' : 'Source not confirmed in time; scan again.'}${ctlPts ? ` Adds ${ctlPts} exposure points: code you did not write can act for you.` : ''} <a class="ev" href="${EXPLORER}/address/${esc(d.address)}" target="_blank" rel="noopener">Explorer&nbsp;↗</a></div><div class="amt v-today ${d.verified === false ? '' : 'dup'}">${d.verified === false ? usd(r.totalUsd) : '$0 today'}${can(d.verified === false ? 'everything, if its code allows' : 'acts only when you sign', d.verified === false)}</div><div class="amt v-break dup">$0 more${can('it obeys whoever holds the key above')}</div></li>`);
   }
-  const detail = (a) => `${a.unlimited ? 'Unlimited' : esc(Number(a.amount).toLocaleString('en-US', { maximumFractionDigits: 4 }))} ${esc(a.token.symbol)} · ${spenderKind(a)}${a.expires ? ` · expires ${new Date(a.expires * 1000).toISOString().slice(0, 10)}` : ''}. ${esc(controlLine(a.control))}${' ' + `<button type="button" class="link rv-row" data-revoke data-token="${esc(a.token.address)}" data-spender="${esc(a.spender)}" data-kind="${esc(a.kind)}">Revoke</button>`}${a.found && FOUND[a.found] ? ` <span class="found">${FOUND[a.found]}.</span>` : ''}${a.spenderType === 'contract' ? ` <button type="button" class="link ck-row" data-check-spender="${esc(a.spender)}" aria-label="Check this contract">Check it</button> <a class="ev" href="${esc(a.evidence)}" target="_blank" rel="noopener">Explorer <span aria-hidden="true">↗</span></a>` : ` <a class="ev" href="${esc(a.evidence)}" target="_blank" rel="noopener">Explorer&nbsp;↗</a>`}`;
+  const detail = (a) => `${a.unlimited ? 'Unlimited' : esc(Number(a.amount).toLocaleString('en-US', { maximumFractionDigits: 4 }))} ${esc(a.token.symbol)} · ${spenderKind(a)}${a.expires ? ` · expires ${new Date(a.expires * 1000).toISOString().slice(0, 10)}` : ''}. ${esc(controlLine(a.control))}${' ' + `<button type="button" class="link rv-row" data-revoke data-token="${esc(a.token.address)}" data-spender="${esc(a.spender)}" data-kind="${esc(a.kind)}">Revoke<span class="sr"> ${esc(a.token.symbol)} approval to ${esc(short(a.spender))}</span></button>`}${a.found && FOUND[a.found] ? ` <span class="found">${FOUND[a.found]}.</span>` : ''}${a.spenderType === 'contract' ? ` <button type="button" class="link ck-row" data-check-spender="${esc(a.spender)}" >Check it<span class="sr"> contract ${esc(short(a.spender))}</span></button> <a class="ev" href="${esc(a.evidence)}" target="_blank" rel="noopener">Explorer <span aria-hidden="true">↗</span></a>` : ` <a class="ev" href="${esc(a.evidence)}" target="_blank" rel="noopener">Explorer&nbsp;↗</a>`}`;
   // approvals on the same token reach the same coins: one row, one dollar figure, every spender listed inside it
   const groups = new Map();
   for (const a of [...r.authorities].sort((x, y) => (Number(isRisky(y)) - Number(isRisky(x))) || ((y.atRiskUsd || 0) - (x.atRiskUsd || 0)))) {
@@ -206,7 +207,7 @@ function render(r, prev, { revoked = false } = {}) {
       <p class="grade" aria-label="Grade ${esc(r.grade ?? 'none')}" data-grade="${esc(r.grade ?? '')}">${esc(r.grade ?? '–')}</p>
       <div class="r-head">
         <h2 class="verdict" id="verdict">${esc(verdict(r))}</h2>
-        <p class="addr"><bdi>${esc(short(r.address))}</bdi> <button type="button" class="icon-btn" data-copy="${esc(r.address)}" aria-label="Copy address"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5V2.5h8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button> · <a href="${EXPLORER}/address/${esc(r.address)}" target="_blank" rel="noopener">Explorer</a></p>
+        <p class="addr"><bdi>${esc(short(r.address))}</bdi> <button type="button" class="icon-btn" data-copy="${esc(r.address)}" aria-label="Copy address"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5V2.5h8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button> · <a class="ev" href="${EXPLORER}/address/${esc(r.address)}" target="_blank" rel="noopener">Explorer</a></p>
         ${prev && revoked ? `<p class="since" data-good>${esc(diffLine(prev, r).replace(/^Since you checked on .*?[AP]M:/, 'Revoked. After your revoke:').replace(/^Nothing changed since you checked on .*$/, `Re-read at ${new Date(r.checkedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}: the allowance still reads on chain. Check the transaction was sent from ${short(r.address)}, then scan again.`))}</p>` : prev && Date.now() - prev.at > 600000 ? `<p class="since">${esc(diffLine(prev, r))}</p>` : ''}
         ${trailRow(r.address, 2)}
         ${r.grade != null && deep && deep.status !== 'done' && deep.status !== 'none' ? `<p class="prov">Provisional grade: older history is still being read. It can only add approvals, so this grade can stay or drop, never improve.</p>` : r.grade != null && cov.mode === 'partial' ? `<details class="prov"><summary>Provisional grade</summary><p>Approvals counted: the 40 most-used spenders, plus every approval our index has seen since ${esc((cov.layers.find((l) => l.id === 'follower')?.text.match(/since (\S+)/) || [, 'today'])[1])}. An older approval to a rarely used spender could be missing, so this grade can only stay or get worse, never improve.</p></details>` : ''}
@@ -284,14 +285,14 @@ async function run(addr, { from = 'form', quiet = false, fresh = false } = {}) {
     answer(r);
     status.innerHTML = r.grade ? `<span class="fgr ${h0(r) > 0 ? 'hot' : ''}">${usd(h0(r))}</span> movable by others today${r.coverage?.deep && !['done', 'none'].includes(r.coverage.deep.status) ? ' · provisional grade' : ''}<span class="sep"> · </span><button type="button" class="link see" data-see>See the result</button>` : `${esc(verdict(r))} <button type="button" class="link" data-see>Details</button>`;
     // phones stay on the answer: grade, first fix and the sphere with its threads; "See the result" goes down
-    if (!quiet) { track('result_shown'); history.replaceState(null, '', '/r/' + r.address.toLowerCase()); if (from !== 'return') out.focus({ preventScroll: true }); }
+    if (!quiet) { track('result_shown'); history.replaceState(null, '', '/r/' + r.address.toLowerCase()); if (from !== 'return') { const see = status.querySelector('[data-see]'); if (see && out.getBoundingClientRect().top > innerHeight - 40) see.focus({ preventScroll: true }); else out.focus({ preventScroll: true }); } }
     if (r.pending?.length && !quiet) retryTimer = setTimeout(() => run(addr, { quiet: true }), 4000);
     if (r.coverage?.deep && !['done', 'none'].includes(r.coverage.deep.status)) pollDeep(addr);
   } catch (e) {
     if (e.name === 'AbortError' && ctl !== inflight) return; // superseded by a newer scan
     field.setLoading(false); status.removeAttribute('aria-busy');
     status.dataset.state = 'error';
-    status.textContent = e.status === 429 ? 'Too many scans in a row. Wait five seconds and try again.' : e.name === 'TimeoutError' || e.name === 'AbortError' ? 'Robinhood Chain took longer than 25 seconds. Your address was not stored. Try again.' : e.message;
+    status.textContent = e.status === 429 ? 'Too many scans in a row. Wait five seconds and try again.' : e.name === 'TimeoutError' || e.name === 'AbortError' ? 'Robinhood Chain took longer than 25 seconds. Your address was not stored. Try again.' : e instanceof TypeError ? 'Couldn’t reach Qbitmap. Check your connection and try again.' : e.message;
   } finally { clearInterval(ticker); clearTimeout(slow); if (ctl === inflight) { go.removeAttribute('aria-busy'); delete form.dataset.busy; } }
 }
 function pollDeep(addr) {
@@ -311,16 +312,17 @@ function pollDeep(addr) {
 // after a scan the field shows 0x2848…0d74 (the full address comes back on focus), so a phone never cuts it mid-character
 function compactInput(a) { if (document.activeElement === input || !isAddr(a)) return; input.dataset.full = a; input.value = short(a); }
 const fieldValue = () => (input.dataset.full && input.value === short(input.dataset.full) ? input.dataset.full : input.value);
-input.addEventListener('focus', () => { if (input.dataset.full && input.value === short(input.dataset.full)) input.value = input.dataset.full; });
+input.addEventListener('focus', () => { if (input.dataset.full && input.value === short(input.dataset.full)) { input.value = input.dataset.full; requestAnimationFrame(() => { if (document.activeElement === input) input.select(); }); } });
 input.addEventListener('input', () => { delete input.dataset.full; });
-form.addEventListener('submit', (e) => { e.preventDefault(); run(fieldValue()); });
+const norm = (v) => String(v || '').trim().replace(/^0X/, '0x');
+form.addEventListener('submit', (e) => { e.preventDefault(); run(norm(fieldValue())); });
 input.addEventListener('input', () => { if (input.getAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); status.textContent = ''; } });
-input.addEventListener('paste', () => setTimeout(() => { const v = input.value.trim(); if (isAddr(v)) run(v); }, 0));
+input.addEventListener('paste', () => setTimeout(() => { const v = norm(input.value); if (isAddr(v)) run(v); }, 0));
 $$('[data-example]').forEach((b) => b.addEventListener('click', () => { track('example_click'); input.value = b.dataset.example; run(b.dataset.example, { from: 'example' }); }));
 $$('[data-focus-scan]').forEach((b) => b.addEventListener('click', () => { input.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }));
 
 // result interactions (delegated: the result is re-rendered)
-status.addEventListener('click', (e) => { if (e.target.closest('[data-see]')) out.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
+status.addEventListener('click', (e) => { if (e.target.closest('[data-see]')) { out.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); out.focus({ preventScroll: true }); } });
 out.addEventListener('click', async (e) => {
   const lensB = e.target.closest('[data-lens]');
   if (lensB) { $$('[data-lens]', out).forEach((x) => x.setAttribute('aria-pressed', String(x === lensB))); field.setBreak(lensB.dataset.lens === 'break'); out.dataset.view = lensB.dataset.lens; const v = $('#verdict'); if (v && current) v.textContent = lensB.dataset.lens === 'break' ? `Whoever breaks ECDSA could move all ${usd(current.totalUsd)} of this wallet.` : verdict(current); if (lensB.dataset.lens === 'break') track('lens_break'); return; }
@@ -447,7 +449,7 @@ function welcomeBack() {
     const since = prev ? new Date(prev.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
     const tone = was && is && was !== is ? (order.indexOf(is) > order.indexOf(was) ? `Worse since ${since}.` : `Better since ${since}.`) : 'Welcome back.';
     const fresh = prev ? r.authorities.filter((x) => !prev.auth.includes(x.spender.toLowerCase() + ':' + x.token.address.toLowerCase())) : [];
-    const freshList = fresh.length ? `<ul class="back-new">${fresh.slice(0, 3).map((x) => `<li><span class="plus">New</span><span>${x.unlimited ? 'Unlimited' : ''} ${esc(x.token.symbol)} approval to <bdi>${esc(x.spenderName || short(x.spender))}</bdi>${x.atRiskUsd > 0 ? `, <b class="fgr">${usd(x.atRiskUsd)}</b>&nbsp;in&nbsp;reach` : ''}</span><button type="button" class="link rv-row" data-revoke data-owner="${esc(target)}" data-token="${esc(x.token.address)}" data-spender="${esc(x.spender)}" data-kind="${esc(x.kind)}">Revoke</button></li>`).join('')}</ul>` : '';
+    const freshList = fresh.length ? `<ul class="back-new">${fresh.slice(0, 3).map((x) => `<li><span class="plus">New</span><span>${x.unlimited ? 'Unlimited' : ''} ${esc(x.token.symbol)} approval to <bdi>${esc(x.spenderName || short(x.spender))}</bdi>${x.atRiskUsd > 0 ? `, <b class="fgr">${usd(x.atRiskUsd)}</b>&nbsp;in&nbsp;reach` : ''}</span><button type="button" class="link rv-row" data-revoke data-owner="${esc(target)}" data-token="${esc(x.token.address)}" data-spender="${esc(x.spender)}" data-kind="${esc(x.kind)}">Revoke<span class="sr"> ${esc(x.token.symbol)} approval to ${esc(short(x.spender))}</span></button></li>`).join('')}</ul>` : '';
     remember(r); // first, so the trail below ends with this check
     back.innerHTML = `<div class="back-copy"><h2 id="back-h" class="back-h">${was && was !== is ? `${esc(was)} → ${esc(is ?? '–')}.` : `Still ${esc(is ?? 'ungraded')}.`} <span${tone.startsWith('Worse') ? ' class="worse"' : ''}>${tone}</span></h2>
       <p class="back-diff">${esc(diffLine(prev, r) || `Grade ${r.grade ?? '–'} for ${short(target)}.`)}${prev && was && is && was !== is && Math.abs((prev.movableUsd || 0) - (r.headline?.movableUsd || 0)) < 1 ? ' The dollars barely moved: it is the same tokens, counted once. The grade changed because of who now holds an approval.' : ''}</p>${freshList}
@@ -549,7 +551,7 @@ stageObs.observe($('#story'));
 // "why now" record enters once, as one wave
 const nowList = $('.now-list');
 const vxCanvas = document.getElementById('now-vortex');
-if (vxCanvas) { const vxObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { vxObs.disconnect(); import('/js/vortex.js?v=2').then(({ createVortex }) => { try { createVortex(vxCanvas, { reduced }); vxCanvas.parentElement.classList.add('on'); } catch {} }).catch(() => {}); } }, { rootMargin: '600px' }); vxObs.observe(vxCanvas); }
+if (vxCanvas) { const vxObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { vxObs.disconnect(); import('/js/vortex.js?v=4').then(({ createVortex }) => { try { createVortex(vxCanvas, { reduced }); vxCanvas.parentElement.classList.add('on'); } catch {} }).catch(() => {}); } }, { rootMargin: '600px' }); vxObs.observe(vxCanvas); }
 const nowObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { nowObs.disconnect(); nowList.classList.add('in'); } }, { threshold: 0.15 });
 nowObs.observe(nowList);
 
@@ -613,7 +615,7 @@ async function runCheck(addr, { from = 'form' } = {}) {
     if (e.name === 'AbortError' && ctl !== checkCtl) return;
     delete checkOut.dataset.loading;
     checkStatus.dataset.state = 'error';
-    checkStatus.textContent = e.status === 429 ? 'Too many checks in a row. Wait five seconds and try again.' : e.name === 'TimeoutError' ? 'Robinhood Chain took too long. Try again.' : e.message;
+    checkStatus.textContent = e.status === 429 ? 'Too many checks in a row. Wait five seconds and try again.' : e.name === 'TimeoutError' ? 'Robinhood Chain took too long. Try again.' : e instanceof TypeError ? 'Couldn’t reach Qbitmap. Check your connection and try again.' : e.message;
   } finally { if (ctl === checkCtl) { checkGo.removeAttribute('aria-busy'); delete checkForm.dataset.busy; } }
 }
 checkForm.addEventListener('submit', (e) => { e.preventDefault(); runCheck(checkInput.value); });
