@@ -1047,3 +1047,5 @@ ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric:
 .faq summary::after { scale: none; inline-size: 10px; block-size: 10px; background: linear-gradient(currentColor, currentColor) center / 10px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 10px no-repeat; color: var(--text); transform: translateY(-50%); transition: background-size var(--t2) var(--ease-out); }
 .faq details[open] summary::after { transform: translateY(-50%); background-size: 10px 2px, 2px 0; }
 @media (max-width: 760px) { .step, .story-steps .step:first-of-type { min-height: 28svh; padding-top: var(--s4); } }
+/* phone, after a scan: the hero keeps the answer; the example link and the "Free" note step aside */
+@media (max-width: 760px) { .hero:has(#status[data-state='done']) .try { display: none; } }
