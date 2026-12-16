@@ -937,3 +937,24 @@ h1.words { padding-bottom: .3em; }
 .auth .found, .found { font-size: .8125rem; color: var(--text-2); }
 .result .act { min-width: 44px; justify-content: center; }
 @media (max-width: 760px) { .result .act { display: inline-flex; align-items: center; min-height: 44px; } details > summary { padding-block: 12px; } .now-vortex { margin-inline: 0; } }
+
+/* polish 2026-12-16: one disclosure mark, one money face, a short type scale */
+.words summary, .fix-how summary { list-style: none; position: relative; padding-inline-start: 16px; }
+.words summary::-webkit-details-marker { display: none; }
+.words summary::before, .fix-how summary::before { content: ''; position: absolute; inset-inline-start: 2px; top: calc(50% - 5px); width: 6px; height: 10px; background: conic-gradient(currentColor 0 0) 0 0 / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 2px 2px / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 4px 4px / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 2px 6px / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 0 8px / 2px 2px no-repeat; transition: transform 200ms cubic-bezier(.23,1,.32,1); }
+.faq summary::after { -webkit-mask: none; mask: none; inline-size: 6px; block-size: 10px; color: var(--text); background: conic-gradient(currentColor 0 0) 0 0 / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 2px 2px / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 4px 4px / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 2px 6px / 2px 2px no-repeat, conic-gradient(currentColor 0 0) 0 8px / 2px 2px no-repeat; transform: translateY(-50%) rotate(90deg); transition: transform 200ms cubic-bezier(.23,1,.32,1); }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(-90deg); }
+.sub-amt b.lo { font: italic 400 1.5rem/1.15 var(--display); letter-spacing: -0.01em; font-variant-numeric: normal; }
+#result .why, #result .what, #result .sub-who, #result .sub-what, #result .same, #result .fx-note, #result .fix-t + .why { font-size: .9375rem; }
+#result .can, #result .kind, #result .raw, #result .sub-amt, #result .meta, #result .v-today:not(.amt):not(.fix), #result .grp-why summary, #result .link, #result a.ev { font-size: .9375rem; }
+#result .fig { font-size: 1.0625rem; }
+@media (min-width: 761px) { .step { min-height: 46svh; } .story-steps .step:first-of-type { min-height: 36svh; } }
+@media (max-width: 760px) { .story-stage::after { height: 24px; } }
+#result details.grp-why, #result .cov li { font-size: .9375rem; }
+.tvl-labels span i { font-style: normal; color: var(--text-2); font-variant-numeric: tabular-nums; }
+ol.strip-order { list-style: none; counter-reset: s; display: flex; flex-wrap: wrap; gap: 4px var(--s4); padding: 0; margin: var(--s3) 0 0; font-size: .9375rem; color: var(--text-2); }
+ol.strip-order li { counter-increment: s; }
+ol.strip-order li::before { content: counter(s) " "; color: var(--text); font-variant-numeric: tabular-nums; }
+ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
+#result .then-h { font-size: .9375rem; color: var(--text-2); }
+#result .same { display: block; color: var(--text-2); margin-bottom: 2px; }
