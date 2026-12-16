@@ -548,6 +548,8 @@ stageObs.observe($('#story'));
 
 // "why now" record enters once, as one wave
 const nowList = $('.now-list');
+const vxCanvas = document.getElementById('now-vortex');
+if (vxCanvas) { const vxObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { vxObs.disconnect(); import('/js/vortex.js?v=2').then(({ createVortex }) => { try { createVortex(vxCanvas, { reduced }); vxCanvas.parentElement.classList.add('on'); } catch {} }).catch(() => {}); } }, { rootMargin: '600px' }); vxObs.observe(vxCanvas); }
 const nowObs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { nowObs.disconnect(); nowList.classList.add('in'); } }, { threshold: 0.15 });
 nowObs.observe(nowList);
 

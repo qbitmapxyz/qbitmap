@@ -910,3 +910,12 @@ details[open] > summary::before { transform: rotate(90deg); }
 .words dl { margin: var(--s3) 0 0; display: grid; gap: var(--s2); max-width: 60ch; }
 .words dt { font-weight: 600; font-size: .9375rem; color: var(--text); }
 .words dd { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--text-2); }
+
+/* particle vortex in "Why keys are moving" */
+.now-vortex { position: relative; height: clamp(300px, 56svh, 600px); margin: 0 calc(var(--margin) * -1) var(--s5); background: var(--bg); cursor: crosshair; touch-action: pan-y; opacity: 0; transition: opacity var(--t4) var(--ease-out); }
+.now-vortex.on { opacity: 1; }
+.now-vortex canvas { display: block; width: 100%; height: 100%; }
+.now-vortex::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--bg), transparent 14%, transparent 86%, var(--bg)); }
+@media (min-width: 900px) { .now > .now-vortex { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .now-vortex { transition: none; } }
+@media (max-width: 760px) { .now-vortex { height: clamp(260px, 78vw, 340px); margin-bottom: var(--s4); } }
