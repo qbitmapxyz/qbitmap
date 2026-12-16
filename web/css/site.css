@@ -1047,3 +1047,16 @@ ol.strip-order b { font-weight: 400; color: var(--text-3); font-variant-numeric:
 .faq summary::after { scale: none; inline-size: 10px; block-size: 10px; background: linear-gradient(currentColor, currentColor) center / 10px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 10px no-repeat; color: var(--text); transform: translateY(-50%); transition: background-size var(--t2) var(--ease-out); }
 .faq details[open] summary::after { transform: translateY(-50%); background-size: 10px 2px, 2px 0; }
 @media (max-width: 760px) { .step, .story-steps .step:first-of-type { min-height: 28svh; padding-top: var(--s4); } }
+/* result, calmer: rose only for the one movable figure and the Revoke action */
+.sub-amt.hot, .sub-amt.hot b { color: var(--text); }
+.fix-h, .fix-h[data-now] { color: var(--text); font-weight: 600; }
+/* secondary actions are quiet text; the underline arrives on hover and focus */
+.auth .sub .ck-row, .auth .sub .ck-row + .ev { text-decoration-line: none; color: var(--text-2); }
+@media (hover: hover) and (pointer: fine) { .auth .sub .ck-row:hover, .auth .sub .ck-row + .ev:hover { text-decoration-line: underline; color: var(--text); } }
+.auth .sub .ck-row:focus-visible, .auth .sub .ck-row + .ev:focus-visible { text-decoration-line: underline; color: var(--text); }
+@media (max-width: 760px) {
+  /* phone spender row: name + figure, one line of detail, one action line */
+  .auth .sub .found { display: none; }
+}
+.fix[data-now] .fix-h, .lede .fix-h[data-now], .hero .fix-h[data-now] { color: var(--text); }
+.auth .sub .rv-row + .ck-row, .auth .sub .ck-row + .ev { margin-inline-start: var(--s3); }
