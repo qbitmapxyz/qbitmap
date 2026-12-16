@@ -1,0 +1,51 @@
+{
+  "name": "qbitmap",
+  "version": "0.1.0",
+  "description": "Grade a Robinhood Chain wallet for quantum readiness: how much sits behind a public key, who else can move it today, and what to fix first. Read-only, no wallet connection.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "qbitmap": "bin/qbitmap.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin/qbitmap.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "robinhood-chain",
+    "quantum",
+    "post-quantum",
+    "wallet-security",
+    "erc20-approvals",
+    "permit2",
+    "eip-7702",
+    "revoke",
+    "cli"
+  ],
+  "homepage": "https://qbitmap.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qbitmapxyz/qbitmap.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/qbitmapxyz/qbitmap/issues"
+  },
+  "license": "MIT"
+}
