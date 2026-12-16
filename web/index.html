@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qbitmap: is your Robinhood Chain wallet ready for quantum?</title>
+<meta name="description" content="Paste a Robinhood Chain address: see what a future quantum computer could take, who can already move your tokens, and what to fix first. Free, read-only.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://qbitmap.xyz/#site","url":"https://qbitmap.xyz/","name":"Qbitmap","description":"Paste a Robinhood Chain address: see what a future quantum computer could take, who can already move your tokens, and what to fix first. Free, read-only.","publisher":{"@id":"https://qbitmap.xyz/#org"}},{"@type":"Organization","@id":"https://qbitmap.xyz/#org","name":"Qbitmap","url":"https://qbitmap.xyz/","logo":"https://qbitmap.xyz/icons/icon-512.png"},{"@type":"WebApplication","name":"Qbitmap wallet scan","url":"https://qbitmap.xyz/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste a Robinhood Chain address: see what a future quantum computer could take, who can already move your tokens, and what to fix first. Free, read-only.","dateModified":"2026-12-16","publisher":{"@id":"https://qbitmap.xyz/#org"}}]}</script>
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is your Robinhood Chain wallet ready for quantum?">
+<meta property="og:description" content="How much of your balance sits behind a public key a future quantum computer could crack, who can already move your tokens, and the first fix. Free, read-only, no wallet connection.">
+<meta property="og:image" content="/og.png?v=2">
+<meta property="og:url" content="/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is your Robinhood Chain wallet ready for quantum?">
+<meta name="twitter:description" content="How much of your balance sits behind a public key, who can already move your tokens, and the first fix. Free and read-only.">
+<meta name="twitter:image" content="/og.png?v=2">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" id="favicon">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=73">
+</head>
+<body>
+<a class="skip" href="#addr">Skip to the scanner</a>
+<header class="top">
+  <a class="mark" href="/" aria-label="Qbitmap home"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f4f4f1" d="M4 1h6v1h-6zM2 2h2v1h-2zM7 2h2v1h-2zM10 2h2v1h-2zM2 3h1v1h-1zM4 3h4v1h-4zM9 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM3 4h4v1h-4zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM3 6h2v1h-2zM6 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM12 7h1v1h-1zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM2 11h2v1h-2zM4 12h6v1h-6z"/><path fill="#ff5c8a" d="M4 2h3v1h-3zM3 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM11 11h2v1h-2zM11 12h2v1h-2zM13 13h2v1h-2zM13 14h2v1h-2z"/></svg><span>Qbitmap</span></a>
+  <nav aria-label="Main"><a href="#check">Check a contract</a><a href="#board">Protocols</a><a href="/methodology/">Methodology</a><a href="/api/">API</a></nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <p class="legend" id="legend" hidden>The dots are this wallet’s balance. The rose seam is its public key. Each thread is someone who can move it.</p>
+    <div class="hero-copy">
+      <h1 id="h" class="intro-lead">Is your wallet ready for quantum?</h1>
+      <p class="lede intro-support">Paste a Robinhood Chain address. See how much a future quantum computer could take, who can already move it today, and what to fix first.</p>
+      <form id="scan" class="scan intro-support2" novalidate>
+        <label for="addr" class="sr">Robinhood Chain wallet address</label>
+        <input id="addr" name="addr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x… wallet address" aria-describedby="status">
+        <button type="submit" class="go" id="go"><span class="go-label">Scan</span></button>
+      </form>
+      <p class="try intro-support3"><button type="button" class="link" data-example="0x284828d331f387e1a6ed6e6d01f8c4b0c4e20d74">See an example wallet</button><span class="proof">Free. No wallet connection needed to scan. Read live from Robinhood Chain.</span></p>
+      <p class="hint" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="back" id="back" hidden aria-labelledby="back-h"></section>
+
+  <section class="result" id="result" hidden aria-labelledby="verdict" tabindex="-1"></section>
+
+  <section class="check" id="check" aria-labelledby="check-h">
+    <div class="check-copy">
+      <h2 id="check-h">About to approve a contract? Check it first.</h2>
+      <p class="sub">Paste the address an app asks you to approve. One answer, with its reasons: can anyone read its code, can one key replace it, and how many wallets already trust it.</p>
+      <form id="check-form" class="scan" novalidate>
+        <label for="check-addr" class="sr">Contract address to check</label>
+        <input id="check-addr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x… contract you are asked to approve" aria-describedby="check-status">
+        <button type="submit" class="go" id="check-go"><span class="go-label">Check</span></button>
+      </form>
+      <p class="try"><span class="proof">Try:</span><button type="button" class="link" data-check="0x42170295f1173c9e5874ea9d00c6d137e1a4f53d">an unverified spender</button><button type="button" class="link" data-check="0x000000000022d473030f116ddee9f6b43ac78ba3">Permit2</button></p>
+      <p class="hint" id="check-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="check-out" id="check-out" hidden tabindex="-1"></div>
+    <dl class="ck-scale" aria-label="What the four answers mean">
+      <div data-level="hold"><dt><svg class="g sw" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h6v1H1zM1 6h6v1H1zM1 2h1v4H1zM6 2h1v4H6z"/></svg>Holds up</dt><dd>Anyone can read its code, no single key can swap it, and many wallets already use it.</dd></div>
+      <div data-level="careful"><dt><svg class="g sw" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h1v1H1zM3 1h1v1H3zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM6 2h1v1H6zM1 3h1v1H1zM3 3h1v1H3zM5 3h1v1H5zM2 4h1v1H2zM4 4h1v1H4zM6 4h1v1H6zM1 5h1v1H1zM3 5h1v1H3zM5 5h1v1H5zM2 6h1v1H2zM4 6h1v1H4zM6 6h1v1H6z"/></svg>Careful</dt><dd>Readable, but one key can change it, or few wallets use it yet. Approve only the exact amount.</dd></div>
+      <div data-level="stop"><dt><svg class="g sw" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/></svg>Stop</dt><dd>A personal wallet, or code nobody can read. This is how approval scams look.</dd></div>
+      <div data-level="unknown"><dt><svg class="g sw" viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h6v2H1z"/></svg>Unknown</dt><dd>The chain did not answer in time. We say so instead of guessing.</dd></div>
+    </dl>
+  </section>
+
+  <section class="now" id="now" aria-labelledby="now-h">
+    <h2 id="now-h">Why keys are moving this month</h2>
+    <p class="sub">No computer can break your key today. But in two weeks of December the largest holders started moving it, exchanges first anyway, because a migration takes years and the order matters.</p>
+    <ol class="now-list">
+      <li><time datetime="2026-12-02">Dec 1–2</time><b>The NSA says move to post-quantum now.</b><p>An advisory for US national security systems, prompted by new AI-assisted findings in cryptanalysis. NSA and CISA add that these do not pose an immediate, widespread threat. <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener">Advisory (PDF)</a></p></li>
+      <li><time datetime="2026-12-05">Dec 5–10</time><b>Exchanges move their cold wallets.</b><p>Binance, Bybit and Upbit move cold storage to addresses that have never signed, so their public keys were never revealed. <a href="https://www.fxstreet.com/cryptocurrencies/news/crypto-exchanges-accelerate-post-quantum-security-plans-as-bitcoin-faces-quantum-fears-202612112012" target="_blank" rel="noopener">FXStreet</a></p></li>
+      <li><time datetime="2026-12-08">Dec 8</time><b>Ethereum goes into “war mode”.</b><p>The Ethereum Foundation backs quantum-resistant transactions in the Hegotá upgrade, targeted for the first quarter of 2027. <a href="https://ethereum.org/roadmap/security/quantum-resistance/" target="_blank" rel="noopener">ethereum.org</a></p></li>
+      <li><time datetime="2026-12-08">Dec 8</time><b>A paper, not a machine.</b><p>Google Quantum AI and KTH estimate that 13 networked quantum computers could break one bitcoin key in about 21 seconds. It is a resource estimate; no such machine exists. <a href="https://www.cnbc.com/2026/12/09/crypto-market-today.html" target="_blank" rel="noopener">CNBC</a></p></li>
+      <li><time datetime="2026-12-11">Dec 11</time><b>$30B+ in BTC moves off exposed addresses, part of it exchanges.</b><p>Chainalysis counts over $30 billion in BTC moved out of quantum-exposed addresses in the week after the advisory. Part of it is exchanges reshuffling. <a href="https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/" target="_blank" rel="noopener">Chainalysis</a></p></li>
+      <li data-us><time datetime="2026-12-15">Today</time><b>Robinhood Chain still signs with ECDSA.</b><p>We found no public post-quantum plan for the chain yet. Until there is one, what you can do is know how much sits behind your public key, and who else can already move it.</p></li>
+    </ol>
+    <p class="now-foot">This page does not predict when a quantum computer arrives. It measures what you would have at stake, in dollars, and puts today’s risks first.</p>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="story-stage" aria-hidden="true"><canvas id="story-field"></canvas></div>
+    <div class="story-steps">
+      <h2 id="story-h">How money leaves a wallet</h2>
+      <article class="step" data-step="key">
+        <h3>Your key went public the day you first signed.</h3>
+        <p>Every transaction carries a signature, and from a signature anyone can recover your public key. Today that is harmless. A quantum computer large enough to run Shor’s algorithm could turn that public key back into your private key. None exists yet. Ethereum plans quantum-safe transactions for 2027; Robinhood Chain has not published a plan.</p>
+      </article>
+      <article class="step" data-step="approvals">
+        <h3>Others can already move part of it.</h3>
+        <p>Every “approve” you ever signed stays live until you revoke it. The app, router or wallet you approved can move those tokens today, with no quantum computer at all. If one person’s key can swap that spender’s code, that person holds your approval too.</p>
+      </article>
+      <article class="step" data-step="break">
+        <h3>If ECDSA breaks, every thread is a way in.</h3>
+        <p>Your own key, every approved spender’s admin key, every multisig signer: all of them are ECDSA today. The grade weighs the dollars behind each of those keys, so you can fix the biggest one first.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How the grade is built</h2>
+    <p class="sub">Four factors, read from Robinhood Chain at the moment you scan. Higher is more exposed. Every finding links to the explorer so you can check it yourself.</p>
+    <dl class="factors">
+      <div><dt>Key state<span class="w">30</span></dt><dd>Has this address ever signed? The first transaction reveals the public key, and that address can never hide it again.</dd><canvas class="bar" data-fill=".3" aria-hidden="true"></canvas></div>
+      <div><dt>Value behind that key<span class="w">25</span></dt><dd>Dollars on a log scale: $10 counts for nothing, $100,000 for everything. ETH and USDG are priced by Chainlink on Robinhood Chain, stock tokens by their pools.</dd><canvas class="bar" data-fill=".25" aria-hidden="true"></canvas></div>
+      <div><dt>Who else can move funds<span class="w">25</span></dt><dd>Live token approvals and Permit2 allowances, each re-read with <code>allowance()</code> today. Unlimited grants to a personal wallet, to unverified code or to code one key can replace count the most.</dd><canvas class="bar" data-fill=".25" aria-hidden="true"></canvas></div>
+      <div><dt>Code acting for you<span class="w">20</span></dt><dd>An EIP-7702 delegate runs code with your account’s full authority. Verified source counts less than unknown code.</dd><canvas class="bar" data-fill=".2" aria-hidden="true"></canvas></div>
+    </dl>
+    <p class="more"><a href="/methodology/">Full methodology, sources and limits</a></p>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-h">
+    <h2 id="board-h">Who can change the protocols holding the money</h2>
+    <p class="sub">The largest Robinhood Chain protocols by DefiLlama TVL, with their core contracts read live: can the code be replaced, and by what kind of key. Every one of those keys is ECDSA today.</p>
+    <div class="board-body" id="board-body"><p class="loading-line">Reading the contracts…</p></div>
+  </section>
+
+  <section class="claims" id="claims" aria-labelledby="claims-h">
+    <h2 id="claims-h">Quantum claims, checked against the chain</h2>
+    <p class="sub">Projects on Robinhood Chain that say “quantum”. Shipped means a post-quantum verifier is deployed on mainnet with verified source. Everything else is labelled for what it is.</p>
+    <div id="claims-body"><p class="loading-line">Checking…</p></div>
+  </section>
+
+  <section class="next" id="next" aria-labelledby="next-h">
+    <h2 id="next-h">What comes next</h2>
+    <div class="next-grid">
+      <div><h3>Watch a wallet</h3><p>Press Watch on a result and this browser gets a notification when the wallet picks up a new approval or delegate, or when a contract it approved swaps its code or changes owner. Checked about every 10 minutes. Works today, no account.</p></div>
+      <div><h3>Telegram alerts and full reports</h3><p>The same watch on Telegram for several wallets, plus a full report, paid per use in USDG over x402. <span class="status">In development.</span></p></div>
+      <div><h3>Protocol readiness reports</h3><p>For teams on Robinhood Chain: a control map of every admin and upgrade path, with a public badge signed with SLH-DSA (NIST FIPS 205) that anyone can verify. <span class="status">In development.</span></p></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq-aside"><p class="sub">A wallet scan reads the chain at the moment you ask. The protocol board is rebuilt every 6 hours and contract checks are kept for 10 minutes; each says when it was read. Spenders, delegates and contracts link to the explorer, so you can check them yourself.</p><p class="faq-seal">We will never ask for a seed phrase or a private key. Your wallet connects only when you press Revoke, to sign the transactions it shows you, one per approval.</p></div>
+    <details><summary>Do you need my wallet, a signature or a seed phrase?</summary><p>No. You paste a public address and we read public chain data. We never ask you to connect, sign or type a seed phrase or private key. Anyone who does is not us.</p></details>
+    <details><summary>Can a quantum computer steal my funds today?</summary><p>No. No quantum computer today can derive a private key from a public key. The key-state factor measures what would be at stake if one could, so you can plan calmly. The approvals in your result are a risk today.</p></details>
+    <details><summary>What can I do about quantum risk today?</summary><p>Keep long-term holdings on an address that has never sent a transaction: its public key has never been revealed. Revoke approvals you no longer use, because each spender’s admin key is another ECDSA key standing between a future attacker and your tokens. When Robinhood Chain ships quantum-safe accounts, move first what this page shows as most exposed.</p></details>
+    <details><summary>Why is an approval “someone who can move my money”?</summary><p>An ERC-20 approval or Permit2 allowance lets the approved address call <code>transferFrom</code> on your tokens whenever it likes, up to the allowance. That is how swaps work, and it is also how most drains happen.</p></details>
+    <details><summary>How do I revoke an approval?</summary><p>Use your wallet’s approval settings, or a revoke tool that supports Robinhood Chain. Each finding links to the spender on the explorer. Check the site address before you sign anything, because fake revoke tools are a common phishing trick.</p></details>
+    <details><summary>Does grade A mean my wallet is safe?</summary><p>It means the four factors we measure are low. It says nothing about phishing, malware on your device or tokens on other chains. Read it as “nothing obvious to fix here”, not as a guarantee.</p></details>
+    <details><summary>How complete is the approval list?</summary><p>Every result says what it covered. That is the most-used spenders for every token you hold, every approval you signed in the last few hours, and every approval on the chain since our own index started. Each allowance is then re-read on-chain, so a revoked one never shows.</p></details>
+    <details><summary>What do you store?</summary><p>Results stay on the server for up to a day, so repeat scans are instant and a result can still be shown while the chain is unreachable. They are keyed by address and never paired with who asked. We count events per day (scans, shares) with no IP address, cookie or ID. Your history lives only in this browser. If you turn on Watch, we keep the watched wallet address and this browser’s push address, nothing else, and delete both when you stop watching.</p></details>
+    <details><summary>Is it free?</summary><p>Scanning is free and needs no account. Alerts and full reports will be paid per use in USDG. There is no token.</p></details>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <h2 id="final-h">Know your quantum exposure before you need to.</h2>
+    <button type="button" class="go" data-focus-scan><span class="go-label">Scan an address</span></button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built on Robinhood Chain. Not affiliated with Robinhood. Read-only: never asks for a signature, seed phrase or private key. Not financial advice. Stock tokens are not available to US persons.</p>
+  <p class="foot-links"><a href="/methodology/">Methodology</a><a href="/api/">API</a><a href="/health">Status</a><span id="count-line"></span></p>
+</footer>
+<script type="module" src="/js/app.js?v=86"></script>
+</body>
+</html>

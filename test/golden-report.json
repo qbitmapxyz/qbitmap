@@ -1,0 +1,563 @@
+{
+  "summary": {
+    "n": 28,
+    "p50": 1686,
+    "p95": 4034,
+    "max": 9985,
+    "at": "2026-12-15T13:20:26.951Z"
+  },
+  "rows": [
+    {
+      "address": "0x284828d331f387e1a6ed6e6d01f8c4b0c4e20d74",
+      "kind": "eoa-7702",
+      "grade": "C",
+      "score": 56,
+      "totalUsd": 72.09,
+      "movablePct": 26.1,
+      "authorities": 2,
+      "pending": [
+        "control"
+      ],
+      "ms": 9985,
+      "timings": {
+        "chain": 4972,
+        "events": 4972,
+        "allowances": 9466,
+        "labels": 9982,
+        "prices": 9982,
+        "total": 9984
+      }
+    },
+    {
+      "address": "0x7f3ae27bf4ec47d9906ba6b2073295fc46fa10ee",
+      "kind": "eoa-7702",
+      "grade": "C",
+      "score": 49,
+      "totalUsd": 68.52,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [
+        "labels"
+      ],
+      "ms": 2720,
+      "timings": {
+        "chain": 302,
+        "events": 1325,
+        "allowances": 1325,
+        "labels": 1325,
+        "prices": 2702,
+        "total": 2720
+      }
+    },
+    {
+      "address": "0x39421324da877c855b50a5baaac2568c34d5d998",
+      "kind": "eoa-7702",
+      "grade": "B",
+      "score": 25,
+      "totalUsd": 0,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 2114,
+      "timings": {
+        "chain": 2113,
+        "events": 2114,
+        "allowances": 2114,
+        "labels": 2114,
+        "prices": 2114,
+        "total": 2114
+      }
+    },
+    {
+      "address": "0xe937453d70689d4bc7b7d494d5205a4f8e04e6c7",
+      "kind": "eoa-7702",
+      "grade": "B",
+      "score": 25,
+      "totalUsd": 0,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1333,
+      "timings": {
+        "chain": 320,
+        "events": 1332,
+        "allowances": 1332,
+        "labels": 1332,
+        "prices": 1332,
+        "total": 1333
+      }
+    },
+    {
+      "address": "0x3f31888a1a118cdfb6a25847f8a49dc1a1ecb9ce",
+      "kind": "eoa-7702",
+      "grade": "B",
+      "score": 25,
+      "totalUsd": 0.67,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1329,
+      "timings": {
+        "chain": 1043,
+        "events": 1329,
+        "allowances": 1329,
+        "labels": 1329,
+        "prices": 1329,
+        "total": 1329
+      }
+    },
+    {
+      "address": "0x7ac969e4d6d9e1263c3baabd1c9ee54486773cbe",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 17,
+      "totalUsd": 0.04,
+      "movablePct": 0,
+      "authorities": 1,
+      "pending": [
+        "prices"
+      ],
+      "ms": 2713,
+      "timings": {
+        "chain": 304,
+        "events": 1319,
+        "allowances": 1624,
+        "labels": 1624,
+        "prices": 2713,
+        "total": 2713
+      }
+    },
+    {
+      "address": "0xf2afe2613b45d23dd0493c0195f47751342d1047",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 15,
+      "totalUsd": 0,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1320,
+      "timings": {
+        "chain": 539,
+        "events": 1320,
+        "allowances": 1320,
+        "labels": 1320,
+        "prices": 1320,
+        "total": 1320
+      }
+    },
+    {
+      "address": "0xb4d59615603020a53c593de03342d8713217da3b",
+      "kind": "eoa",
+      "grade": "C",
+      "score": 40,
+      "totalUsd": 159.58,
+      "movablePct": 0,
+      "authorities": 32,
+      "pending": [
+        "labels",
+        "control"
+      ],
+      "ms": 4034,
+      "timings": {
+        "chain": 335,
+        "events": 1399,
+        "allowances": 3525,
+        "labels": 4033,
+        "prices": 4033,
+        "total": 4034
+      }
+    },
+    {
+      "address": "0x543f4d451e88a10a14870e1a0989b0dfbf3556d4",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 38,
+      "totalUsd": 159.43,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1709,
+      "timings": {
+        "chain": 329,
+        "events": 1708,
+        "allowances": 1708,
+        "labels": 1708,
+        "prices": 1708,
+        "total": 1709
+      }
+    },
+    {
+      "address": "0x000000000000000000000000000000000000dEaD",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 0,
+      "totalUsd": 13210.71,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [
+        "prices"
+      ],
+      "ms": 2712,
+      "timings": {
+        "chain": 313,
+        "events": 1352,
+        "allowances": 2245,
+        "labels": 2249,
+        "prices": 2711,
+        "total": 2711
+      }
+    },
+    {
+      "address": "0x0729e2a4716d9f7dd17858d5d504426d228697f7",
+      "kind": "contract",
+      "grade": null,
+      "score": null,
+      "totalUsd": 0,
+      "movablePct": null,
+      "authorities": 5,
+      "pending": [
+        "labels",
+        "control"
+      ],
+      "ms": 2704,
+      "timings": {
+        "chain": 1197,
+        "events": 1435,
+        "allowances": 2006,
+        "labels": 2703,
+        "prices": 2703,
+        "total": 2704
+      }
+    },
+    {
+      "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "kind": "contract",
+      "grade": null,
+      "score": null,
+      "totalUsd": 24135.53,
+      "movablePct": null,
+      "authorities": 0,
+      "pending": [],
+      "ms": 2555,
+      "timings": {
+        "chain": 2027,
+        "events": 2027,
+        "allowances": 2555,
+        "labels": 2555,
+        "prices": 2555,
+        "total": 2555
+      }
+    },
+    {
+      "address": "0xe3ed4c49c9807367784ab0d0d087d8a6815e7427",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 0,
+      "totalUsd": 1086844.9,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1686,
+      "timings": {
+        "chain": 401,
+        "events": 1407,
+        "allowances": 1685,
+        "labels": 1685,
+        "prices": 1685,
+        "total": 1686
+      }
+    },
+    {
+      "address": "0x574075496cc9222c7e0621d5c02604701e050f68",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 0,
+      "totalUsd": 9640.81,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 2319,
+      "timings": {
+        "chain": 355,
+        "events": 1323,
+        "allowances": 2318,
+        "labels": 2318,
+        "prices": 2318,
+        "total": 2319
+      }
+    },
+    {
+      "address": "0xb71554088c78bc0d8ceeb6170c157f7100482fe9",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 0,
+      "totalUsd": 880.32,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1628,
+      "timings": {
+        "chain": 607,
+        "events": 1358,
+        "allowances": 1627,
+        "labels": 1627,
+        "prices": 1627,
+        "total": 1628
+      }
+    },
+    {
+      "address": "0x9d2e7a6c1b4f3e8a5d0c7b6a9f8e1d2c3b4a5f60",
+      "kind": "eoa",
+      "grade": null,
+      "score": null,
+      "totalUsd": 0,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1318,
+      "timings": {
+        "chain": 613,
+        "events": 1318,
+        "allowances": 1318,
+        "labels": 1318,
+        "prices": 1318,
+        "total": 1318
+      }
+    },
+    {
+      "address": "0x1ef9d9240d83a1cf120c6fa7658ca47d005532d0",
+      "kind": "eoa",
+      "grade": "C",
+      "score": 44,
+      "totalUsd": 1943.16,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [
+        "newest blocks"
+      ],
+      "ms": 1950,
+      "timings": {
+        "chain": 1949,
+        "events": 1949,
+        "allowances": 1950,
+        "labels": 1950,
+        "prices": 1950,
+        "total": 1950
+      }
+    },
+    {
+      "address": "0xb2ff6beb835464b9e3b45aea13790bdd64c62d4d",
+      "kind": "eoa",
+      "grade": "C",
+      "score": 41,
+      "totalUsd": 581.51,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1494,
+      "timings": {
+        "chain": 415,
+        "events": 1494,
+        "allowances": 1494,
+        "labels": 1494,
+        "prices": 1494,
+        "total": 1494
+      }
+    },
+    {
+      "address": "0xa01e03dd90f9cf2a6c03f515971d0cff1f484fac",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 32,
+      "totalUsd": 18.84,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1309,
+      "timings": {
+        "chain": 448,
+        "events": 1309,
+        "allowances": 1309,
+        "labels": 1309,
+        "prices": 1309,
+        "total": 1309
+      }
+    },
+    {
+      "address": "0xa8fce51a7c1b92a8d85afc455e6d90555104b45d",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 17,
+      "totalUsd": 0,
+      "movablePct": 0,
+      "authorities": 12,
+      "pending": [
+        "labels"
+      ],
+      "ms": 2796,
+      "timings": {
+        "chain": 409,
+        "events": 1324,
+        "allowances": 2282,
+        "labels": 2796,
+        "prices": 2796,
+        "total": 2796
+      }
+    },
+    {
+      "address": "0x0966d8b66f1783bf74ac2263eff9defd559f7da7",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 35,
+      "totalUsd": 58.56,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1334,
+      "timings": {
+        "chain": 1169,
+        "events": 1334,
+        "allowances": 1334,
+        "labels": 1334,
+        "prices": 1334,
+        "total": 1334
+      }
+    },
+    {
+      "address": "0x0c8e91727c0be149f50b962a25a63fc5fd7f6a4c",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 17,
+      "totalUsd": 0,
+      "movablePct": 0,
+      "authorities": 8,
+      "pending": [
+        "labels"
+      ],
+      "ms": 2704,
+      "timings": {
+        "chain": 347,
+        "events": 1307,
+        "allowances": 2202,
+        "labels": 2704,
+        "prices": 2704,
+        "total": 2704
+      }
+    },
+    {
+      "address": "0x3d8f0c85b118a1238c54df859a8968039ae6be43",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 38,
+      "totalUsd": 223.73,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1712,
+      "timings": {
+        "chain": 348,
+        "events": 1711,
+        "allowances": 1711,
+        "labels": 1711,
+        "prices": 1711,
+        "total": 1712
+      }
+    },
+    {
+      "address": "0xb5eaef5dd85474dbbea8c6bd8f66fcfa76a09e70",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 38,
+      "totalUsd": 188.47,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1314,
+      "timings": {
+        "chain": 329,
+        "events": 1313,
+        "allowances": 1314,
+        "labels": 1314,
+        "prices": 1314,
+        "total": 1314
+      }
+    },
+    {
+      "address": "0x0daeb2adf9aa140a1eb99f034afe2942341e93f9",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 38,
+      "totalUsd": 177.05,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1312,
+      "timings": {
+        "chain": 323,
+        "events": 1311,
+        "allowances": 1312,
+        "labels": 1312,
+        "prices": 1312,
+        "total": 1312
+      }
+    },
+    {
+      "address": "0xe03dd70a1f347b3f698587e6ca8ab04b2f2c1cbe",
+      "kind": "eoa",
+      "grade": "B",
+      "score": 38,
+      "totalUsd": 214.2,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1345,
+      "timings": {
+        "chain": 330,
+        "events": 1345,
+        "allowances": 1345,
+        "labels": 1345,
+        "prices": 1345,
+        "total": 1345
+      }
+    },
+    {
+      "address": "0x629ef4396ec73973b5ea25c3f0cd1c45cd73948e",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 15,
+      "totalUsd": 7.12,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1406,
+      "timings": {
+        "chain": 394,
+        "events": 1406,
+        "allowances": 1406,
+        "labels": 1406,
+        "prices": 1406,
+        "total": 1406
+      }
+    },
+    {
+      "address": "0xeacf7022384bd1a51f596bc29815f367845d8a34",
+      "kind": "eoa",
+      "grade": "A",
+      "score": 15,
+      "totalUsd": 4.06,
+      "movablePct": 0,
+      "authorities": 0,
+      "pending": [],
+      "ms": 1397,
+      "timings": {
+        "chain": 568,
+        "events": 1397,
+        "allowances": 1397,
+        "labels": 1397,
+        "prices": 1397,
+        "total": 1397
+      }
+    }
+  ]
+}

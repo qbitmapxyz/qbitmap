@@ -1,0 +1,7 @@
+#!/bin/sh
+# daily: SQLite-safe copies of /var/lib/qbitmap, keep 7 days
+set -e
+D=/opt/backups/qbitmap; T=$(date +%Y%m%d); mkdir -p $D/$T
+for f in /var/lib/qbitmap/*.db; do [ -f "$f" ] && sqlite3 "$f" ".backup '$D/$T/$(basename $f)'" 2>/dev/null || cp "$f" "$D/$T/"; done
+cp /var/lib/qbitmap/*.json $D/$T/ 2>/dev/null || true
+find $D -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf {} +

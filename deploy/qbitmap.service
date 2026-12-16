@@ -1,0 +1,23 @@
+[Unit]
+Description=Qbitmap (Robinhood Chain wallet quantum risk map)
+After=network-online.target
+
+[Service]
+User=qbitmap
+Group=qbitmap
+WorkingDirectory=/opt/qbitmap
+Environment=NODE_ENV=production PORT=5490 HOST=127.0.0.1 TRUST_PROXY=1
+EnvironmentFile=-/opt/qbitmap/.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=always
+RestartSec=3
+MemoryMax=256M
+CPUQuota=50%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/qbitmap
+
+[Install]
+WantedBy=multi-user.target

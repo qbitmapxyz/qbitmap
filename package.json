@@ -1,0 +1,26 @@
+{
+  "name": "carikan6",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "spike": "node --env-file-if-exists=.env scripts/spike.mjs",
+    "test": "node --test test/unit.test.mjs test/watch.test.mjs",
+    "local": "node scripts/local.mjs",
+    "golden": "node --test --test-concurrency=1 test/golden.test.mjs",
+    "test:server": "node --test --test-concurrency=1 test/server.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "5.3.1",
+    "@fontsource-variable/hanken-grotesk": "5.3.1",
+    "undici": "8.14.1"
+  }
+}
