@@ -209,8 +209,11 @@ async function apiMoveOut(req, res, addr) {
   const ip = clientIp(req);
   if (!allow(ip)) return json(res, 429, { error: 'Too many requests in a row. Wait a few seconds and try again.' }, { 'retry-after': '5' });
   try {
+    // Only for an address scanned in the last 10 minutes: a plan never starts a scan, so it cannot be used to
+    // multiply load on the RPC (a fresh scan already went through the same rate limit).
     const seen = cache.get(key) || lastGood.get(key);
-    const report = seen && Date.now() - seen.at < 600_000 ? seen.r : await foreground(() => scan(key));
+    if (!seen || Date.now() - seen.at > 600_000) return json(res, 409, { error: 'Scan this address first, then open its plan.' });
+    const report = seen.r;
     if (report.kind === 'contract') return json(res, 400, { error: 'This is a contract. It has no key of its own to move away from.' });
     const est = await foreground(() => estimateMoves(report));
     const r = buildPlan(report, est);

@@ -52,7 +52,7 @@ npx qbitmap check {contract}</code></pre>
 
   <h2>Plan a move to a fresh address</h2>
   <pre tabindex="0"><code>GET /api/v1/moveout/{address}</code></pre>
-  <p>The steps to put a wallet’s value behind a key that has never signed: tokens largest first with what each costs to move, ETH last with a gas reserve, and the warnings that apply (stock-token transfer rules, an EIP-7702 delegate, approvals left behind). Gas comes from <code>eth_estimateGas</code> simulated from the wallet itself, which on Robinhood Chain includes the L1 data cost, times <code>eth_gasPrice</code>. Read-only: it moves nothing and asks for no signature. A complete plan is cached for five minutes.</p>
+  <p>The steps to put a wallet’s value behind a key that has never signed: tokens largest first with what each costs to move, ETH last with a gas reserve, and the warnings that apply (stock-token transfer rules, an EIP-7702 delegate, approvals left behind). Gas comes from <code>eth_estimateGas</code> simulated from the wallet itself, which on Robinhood Chain includes the L1 data cost, times <code>eth_gasPrice</code>. Read-only: it moves nothing and asks for no signature. It answers only for an address scanned in the last ten minutes (409 otherwise), so a plan never starts a scan. A complete plan is cached for five minutes.</p>
 
   <h2>Protocol board and quantum claims</h2>
   <pre tabindex="0"><code>GET /api/v1/board</code></pre>
