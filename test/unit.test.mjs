@@ -230,7 +230,9 @@ test('move-out plan: largest first, ETH last with a gas reserve, dust left out, 
 
 test('move-out plan: no ETH to pay gas is said plainly, never a negative send', async () => {
   const { buildPlan } = await import('../lib/moveout.mjs');
-  const p = buildPlan({ address: '0x1', key: { exposed: true }, totalUsd: 50, sources: { ethUsd: 3000 }, holdings: [{ symbol: 'ETH', address: null, amount: 0.0000001, usd: 0.0003 }, { symbol: 'USDG', address: '0xa', amount: 50, usd: 50 }] }, { gasPrice: 1_000_000_000n, items: [{ address: null, gas: 21_000n }, { address: '0xa', gas: 66_000n }] });
+  const p = buildPlan({ address: '0x1', fixes: [{ urgency: 'now', text: 'Revoke the unlimited USDG approval to the unverified contract 0x4217…f53d.' }], key: { exposed: true }, totalUsd: 50, sources: { ethUsd: 3000 }, holdings: [{ symbol: 'ETH', address: null, amount: 0.0000001, usd: 0.0003 }, { symbol: 'USDG', address: '0xa', amount: 50, usd: 50 }] }, { gasPrice: 1_000_000_000n, items: [{ address: null, gas: 21_000n }, { address: '0xa', gas: 66_000n }] });
   assert.equal(p.eth.sendEth, 0);
+  assert.equal(p.steps[0].id, 'revoke');
+  assert.match(p.steps[0].text, /unverified contract 0x4217/);
   assert.ok(p.warnings.some((w) => /less than the about/.test(w)));
 });

@@ -348,6 +348,7 @@ function planHTML(p) {
   const s = Object.fromEntries(p.steps.map((x) => [x.id, x]));
   return `<p class="mo-sum">Moving everything: <b>${g.transfers}</b> transfer${g.transfers === 1 ? '' : 's'}${g.feeUsd == null ? '. Gas could not be priced right now (the chain did not answer in time); open the plan again in a minute.' : `, ${g.feeUsd < 0.01 ? 'less than <b>$0.01</b>' : `about <b>${usd(g.feeUsd)}</b>`} in gas${g.priceGwei != null ? ` at ${g.priceGwei.toFixed(3)} gwei` : ''}, simulated from this wallet just now.`}</p>
   <ol class="mo-steps">
+    ${s.revoke ? `<li><b>${esc(s.revoke.title)}.</b> ${esc(s.revoke.text)} The Revoke button is in the Today view.</li>` : ''}
     <li><b>${esc(s.fresh.title)}.</b> ${esc(s.fresh.text)}</li>
     <li><b>${esc(s.test.title)}.</b> ${esc(s.test.text)}</li>
     ${big.length ? `<li><b>${esc(s.tokens.title)}.</b> ${esc(s.tokens.text)}<ul class="hold mo-list">${shown.map(row).join('')}</ul>${rest.length ? `<details class="words"><summary>${rest.length} smaller token${rest.length > 1 ? 's' : ''}, ${usd(rest.reduce((a, t) => a + (t.usd || 0), 0))} in all</summary><ul class="hold mo-list">${rest.map(row).join('')}</ul></details>` : ''}${dust ? `<p class="note">${dust} more cost${dust > 1 ? '' : 's'} more in gas than ${dust > 1 ? 'they are' : 'it is'} worth; left out.</p>` : ''}</li>` : ''}
