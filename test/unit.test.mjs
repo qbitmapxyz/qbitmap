@@ -183,3 +183,9 @@ test('indexer: Blockscout pads topics with null and answers "No logs found" for 
     assert.deepEqual(r.pairs, [{ token: '0x5fc5360d0400a0fd4f2af552add042d716f1d168', spender: '0x42170295f1173c9e5874ea9d00c6d137e1a4f53d', kind: 0 }]);
   } finally { globalThis.fetch = realFetch; if (prevKey === undefined) delete process.env.BLOCKSCOUT_API_KEY; else process.env.BLOCKSCOUT_API_KEY = prevKey; }
 });
+
+test('an unlisted token cannot put a link, handle or lure in its symbol', async () => {
+  const { safeSymbol } = await import('../lib/scan.mjs');
+  for (const ok of ['USDG', 'WETH', 'TSLA', '$PEPE']) assert.equal(safeSymbol(ok), ok);
+  for (const bad of ['claim-at-x.com', 'www.free', 'visit t.me/x', 'AIRDROP', 'Reward', 'BTC/ETH', 'a@b', 'x'.repeat(30), '']) assert.equal(safeSymbol(bad), null);
+});

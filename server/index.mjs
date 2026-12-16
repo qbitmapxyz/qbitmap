@@ -114,12 +114,20 @@ async function ogImage(req, res, addr) {
   res.end(body);
 }
 // Watch: one browser's push address + the wallets it watches. Same per-client limit as scans.
+// new watches per client per day: one client cannot fill the shared watch list. Kept in memory only, never next to an address.
+const newWatches = new Map();
+function allowNewWatch(ip) {
+  const day = new Date().toISOString().slice(0, 10), e = newWatches.get(ip);
+  if (!e || e.day !== day) { if (newWatches.size > 50_000) newWatches.clear(); newWatches.set(ip, { day, n: 1 }); return true; }
+  return ++e.n <= 10;
+}
 async function apiWatch(req, res, path) {
   const ip = clientIp(req);
   if (!allow(ip)) return json(res, 429, { error: 'Too many requests in a row. Wait a few seconds.' }, { 'retry-after': '5' });
   let b; try { b = JSON.parse(await readBody(req, 2048)); } catch { return json(res, 400, { error: 'Unreadable request.' }); }
   if (path === '/api/v1/notes') { const n = takeNotes(b?.endpoint); return n ? json(res, 200, { notes: n }) : json(res, 400, { error: 'Unknown push address.' }); }
   if (!isAddress(b?.address)) return json(res, 400, { error: 'Not an EVM address.' });
+  if (b.on !== false && !allowNewWatch(ip)) return json(res, 429, { error: 'This connection has started ten watches today. Try again tomorrow.' });
   if (b.on !== false && process.env.WATCH_VERIFY !== '0' && !(await verifyEndpoint(b.endpoint, b.address)) && (logErr('watch-verify', 'push service answered ' + lastVerify), true)) return json(res, 400, { error: 'This browser’s push service did not accept a test notification. Allow notifications for this site, then press Watch again.' });
   const r = setWatch(b.endpoint, b.address, b.on !== false);
   if (r.error) return json(res, r.status, { error: r.error });
